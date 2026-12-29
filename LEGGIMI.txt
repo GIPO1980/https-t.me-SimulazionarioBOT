@@ -1,0 +1,17 @@
+Contenuto del package SIMULAZIONARIO:
+
+1. NUOVO_LOGO.jpg          - Logo ufficiale (da usare come filigrana)
+2. SIMULAZIONARIO_Brochure.pdf - Brochure professionale 3 pagine
+3. caffe_lusso.jpg         - Immagine tazzina cremosa e fumante in ambiente di lusso
+4. telegram_layout_mockup.jpg - Mockup layout Telegram professionale
+5. grafico_trading_watermark.png - Grafico chiaro e leggibile con logo filigrana
+6. grafico_trading_chiaro.png  - Versione senza watermark (se serve)
+
+Bot: @SimulazionarioBOT
+Messaggio chiave: utilissimo strumento da interrogare al costo di un caffè.
+
+Il layout Telegram è pensato per essere:
+- Accattivante (dark theme, logo, messaggi strutturati)
+- Completo (analisi + livelli + risk + grafico)
+- Professionale (niente confusione, formattazione chiara)
+Così le persone tornano a pagare la seconda interrogazione.
