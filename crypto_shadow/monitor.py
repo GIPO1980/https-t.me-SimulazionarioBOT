@@ -62,8 +62,8 @@ class YahooFinanceClient:
         """Fetch closed M15 OHLCV bars for the last 31 calendar days.
 
         Primary request uses explicit start/end bounds. If Yahoo rejects the
-        bounded request or returns an invalid/empty frame, retry with a wider
-        provider-supported period and trim locally to the same 31-day window.
+        bounded request or returns an invalid/empty frame, retry with the provider's valid one-month range and trim locally
+to the same 31-day window. This fallback never requests three months.
         """
         if not symbol or any(c.isspace() for c in symbol): raise ValueError("symbol_invalid")
         end=datetime.now(timezone.utc); start=end-timedelta(days=days)
@@ -72,10 +72,9 @@ class YahooFinanceClient:
         try:
             primary=ticker.history(start=start,end=end,**request_options)
             f=validate_frame(primary,symbol)
-            source="bounded_start_end"
         except Exception as primary_error:
             try:
-                fallback=ticker.history(period="3mo",**request_options)
+                fallback=ticker.history(period="1mo",**request_options)
                 f=validate_frame(fallback,symbol)
                 log.warning("YAHOO_M15_FALLBACK symbol=%s primary_error=%s",symbol,type(primary_error).__name__)
             except Exception as fallback_error:
