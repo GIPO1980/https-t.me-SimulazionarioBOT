@@ -38,7 +38,7 @@ def _discover_cached(query):
 @app.get("/")
 @app.get("/health")
 def health():
-    return jsonify({"service":"market-scanner-m5","status":"ready","mode":"on-demand","provider":"Yahoo Finance via yfinance","interval":"5m","period":"8d"})
+    return jsonify({"service":"market-scanner-m15","status":"ready","mode":"on-demand","provider":"Yahoo Finance via yfinance","interval":"15m","period":"31d"})
 
 @app.get("/api/help")
 def help_api():
@@ -48,7 +48,7 @@ def help_api():
         "examples":["Stellantis","rame","oro","FTSE MIB","NASDAQ 100","ADR Apple"],
         "categories":["equities","ADR/GDR","OTC","ETF/ETC/funds","indices","commodities","futures","currencies","crypto","other provider instruments"],
         "workflow":["search returns provider candidates and metadata","choose the exact listing/instrument","explicitly submit its Yahoo symbol to POST /api/scan"],
-        "search_side_effects":{"m5_downloaded":False,"telegram_sent":False},
+        "search_side_effects":{"m15_downloaded":False,"telegram_sent":False},
         "provider_limit":"Up to 100 quote results requested from Yahoo; actual coverage and result limits remain provider-controlled."
     })
 
