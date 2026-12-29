@@ -24,7 +24,7 @@ class Factory:
 def test_yahoo_client_uses_31d_15m_and_closed_bars():
     recent_frame=frame()
     last_closed_open=pd.Timestamp.now(tz="UTC").floor("15min")-pd.Timedelta(minutes=15)
-    recent_frame.index=pd.date_range(end=last_closed_open,periods=len(recent_frame),freq="5min")
+    recent_frame.index=pd.date_range(end=last_closed_open,periods=len(recent_frame),freq="15min")
     factory=Factory(recent_frame)
     got=YahooFinanceClient(factory).fetch("ENI.MI")
     assert len(got)==100
