@@ -220,7 +220,7 @@ def normalize_candidate(query: str, quote: dict[str, Any], retrieved_at: str, di
         "raw_metadata_json": raw,
         "relationship_group_id": entity_id,
         "relationship_status": "NAME_GROUP_ONLY_NOT_ISSUER_VERIFIED",
-        "m5_availability": "NOT_CHECKED_UNTIL_EXPLICIT_SELECTION",
+        "m15_availability": "NOT_CHECKED_UNTIL_EXPLICIT_SELECTION",
         "scan_eligibility": "NOT_CHECKED",
     }
 
@@ -330,8 +330,8 @@ class YahooDiscovery:
                 "lookup_error": lookup_error,
                 "may_be_truncated": provider_may_be_truncated,
                 "selection_required": len(public) > 1,
-                "m5_checked": False,
-                "m5_downloaded": False,
+                "m15_checked": False,
+                "m15_downloaded": False,
                 "telegram_sent": False,
                 "coverage_notice": "Results are limited to instruments returned by Yahoo for this query; no global completeness is implied.",
                 "_candidates_for_export": candidates,
