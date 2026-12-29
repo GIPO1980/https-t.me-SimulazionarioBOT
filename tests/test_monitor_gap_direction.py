@@ -7,7 +7,7 @@ from crypto_shadow.monitor import analyze
 
 class SessionGapDirectionTests(unittest.TestCase):
     def test_session_gap_does_not_overwrite_ema_majority_direction(self):
-        day_one = pd.date_range("2026-12-18T10:00:00Z", periods=20, freq="5min")
+        day_one = pd.date_range("2026-12-18T10:00:00Z", periods=20, freq="15min")
         day_two = pd.date_range("2026-12-19T10:00:00Z", periods=30, freq="5min")
         index = day_one.append(day_two)
         closes = [100.0 + i for i in range(20)] + [115.0 + i for i in range(30)]
