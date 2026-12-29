@@ -1,7 +1,7 @@
 """On-demand multi-market M15 scanner. Yahoo Finance is the sole market-data provider.
 
 Data request policy (updated 2026-12-29): 15-minute candles covering the previous
-30 trading sessions (closed bars only; current incomplete bar is filtered out).
+31 calendar days (closed bars only; current incomplete bar is filtered out).
 """
 from __future__ import annotations
 from datetime import datetime, timezone, timedelta
@@ -58,16 +58,35 @@ def validate_frame(frame,symbol):
 
 class YahooFinanceClient:
     def __init__(self,ticker_factory=None): self.ticker_factory=ticker_factory or yf.Ticker
-    def fetch(self,symbol,days=30):
-        """Fetch closed OHLCV bars for the last `days` calendar days (default 30
-        previous sessions coverage). Interval is M15. Incomplete current bar is
-        excluded by the STEP filter.
+    def fetch(self,symbol,days=31):
+        """Fetch closed M15 OHLCV bars for the last 31 calendar days.
+
+        Primary request uses explicit start/end bounds. If Yahoo rejects the
+        bounded request or returns an invalid/empty frame, retry with a wider
+        provider-supported period and trim locally to the same 31-day window.
         """
         if not symbol or any(c.isspace() for c in symbol): raise ValueError("symbol_invalid")
         end=datetime.now(timezone.utc); start=end-timedelta(days=days)
-        f=self.ticker_factory(symbol).history(start=start,end=end,interval=INTERVAL,auto_adjust=False,actions=False,raise_errors=True)
-        f=validate_frame(f,symbol)
-        f=f[(f.index>=pd.Timestamp(start)) & (f.index+STEP<=pd.Timestamp.now(tz="UTC"))]
+        ticker=self.ticker_factory(symbol)
+        request_options={"interval":INTERVAL,"auto_adjust":False,"actions":False,"raise_errors":True}
+        try:
+            primary=ticker.history(start=start,end=end,**request_options)
+            f=validate_frame(primary,symbol)
+            source="bounded_start_end"
+        except Exception as primary_error:
+            try:
+                fallback=ticker.history(period="3mo",**request_options)
+                f=validate_frame(fallback,symbol)
+                source="period_3mo_fallback"
+                log.warning("YAHOO_M15_FALLBACK symbol=%s primary_error=%s",symbol,type(primary_error).__name__)
+            except Exception as fallback_error:
+                raise RuntimeError(
+                    "yahoo_m15_primary_and_fallback_failed:"
+                    +type(primary_error).__name__+":"
+                    +type(fallback_error).__name__
+                ) from fallback_error
+        f=f[(f.index>=pd.Timestamp(start)) & (f.index<pd.Timestamp(end))
+            & (f.index+STEP<=pd.Timestamp.now(tz="UTC"))]
         if len(f)<3: raise ValueError("insufficient_closed_bars")
         return f
 
@@ -211,4 +230,4 @@ def run_scan(symbols=None,labels=None,client=None,store=None,notifier=None,send_
                 for key,payload in pending: store.sent(key)
         elif fresh:
             notifier.send(telegram_message(fresh,stamp))
-    return {"provider":"Yahoo Finance via yfinance","period":"30d","interval":INTERVAL,"scan_time_utc":stamp,"requested":len(symbols),"evaluated":len(results),"new_signals":len(fresh),"errors":errors,"results":results}
+    return {"provider":"Yahoo Finance via yfinance","period":"31d","interval":INTERVAL,"scan_time_utc":stamp,"requested":len(symbols),"evaluated":len(results),"new_signals":len(fresh),"errors":errors,"results":results}
