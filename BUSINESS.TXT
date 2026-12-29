@@ -1,0 +1,134 @@
+REGISTRO TECNICO BUSINESS — ALLINEAMENTO CON TERMUX
+Repository: GIPO1980/https-t.me-SimulazionarioBOT
+Branch di destinazione: BUSINESS
+File: BUSINESS.TXT
+Scopo: registro operativo delle differenze tra il percorso Discovery/RDX M15 collaudato in Termux e l'architettura presente nel branch BUSINESS.
+
+AGGIORNATO AL 30 DICEMBRE 2026
+
+1. PERIMETRO E REGOLE DI SICUREZZA
+- Il lavoro corrente riguarda Discovery M15 e analisi RDX su Termux.
+- Timeframe uniforme M15 nel percorso Discovery; non reintrodurre M5 in questo percorso.
+- Acquisizione fino a 31 sedute, oppure tutte quelle disponibili se inferiori.
+- Utilizzare barre M15 chiuse.
+- Non avviare bot, webhook o processi di produzione per i collaudi locali.
+- Non modificare il collegamento Telegram–Render.
+- Nessun deploy Render e nessun autodeploy senza autorizzazione esplicita.
+- BUSINESS è il branch commerciale di riferimento. Le modifiche qui registrate sono documentazione e tracciamento: non attestano che il codice M15 sia già stato portato nel branch.
+
+2. MODIFICHE EFFETTIVAMENTE ESEGUITE IN TERMUX
+
+2.1 Acquisizione dati M15 Yahoo Finance
+File Termux: discovery_m15_data.py
+Problema rilevato: la richiesta intraday con period='3mo' non era compatibile con il limite Yahoo per i dati intraday.
+Correzione applicata: periodo di acquisizione impostato a period='60d'.
+Comportamento verificato: acquisizione fino a 31 sedute M15, con validazione OHLCV e barre chiuse.
+SHA-256 dopo la correzione:
+b3977824d81f91a57d9023423ad0037732158308b9b69a5925b4242297d35980
+
+2.2 Uniformazione del nome del modulo strutturale M15
+File rinominato in Termux:
+rdx_m5_structure.py -> rdx_m15_structure.py
+Motivazione: il motore RDX M15 importava il modulo con il nome rdx_m15_structure, mentre il file operativo aveva ancora il nome M5.
+Intervento: rinomina del modulo e aggiornamento dei riferimenti operativi.
+Verifiche registrate:
+- MODULO_RINOMINATO_OK
+- FILE_OPERATIVI_AGGIORNATI: 2
+- RIFERIMENTI_OPERATIVI_RESIDUI: 0
+- IMPORT_RDX_M15_OK
+- FUNZIONE_ANALYZE_M15_OK
+- PY_COMPILE_OK
+SHA-256 del modulo rinominato:
+93b4b33face2d1fcbe0dacb79d43963a8c2744699b1124e976f2963440af8c7d
+Nota: il contenuto del modulo è stato conservato; in questa operazione è cambiato il nome del file e sono stati allineati i riferimenti.
+
+2.3 Correzione della descrizione del timeframe nel report
+File Termux: rdx_strategy_pro.py
+Sostituzione puntuale:
+- Testo errato: "Timeframe: cinque minuti (M15)"
+- Testo corretto: "Timeframe: quindici minuti (M15)"
+SHA-256 prima:
+6f95edf6a4fa9d8270c4d73215caac772f03fb568694dee002eae6d68b0d31cc
+SHA-256 dopo:
+7ecb8a9c314e84b1ba9fdcd238a9f7969d5bcf0260d144b3ea893bc7e1de0406
+Backup creato:
+BACKUP_LABEL_M15_20261230T001537
+La correzione è stata limitata all'etichetta. Non sono stati rigenerati PDF, PNG, TXT o JSON e non è stato eseguito un nuovo test di produzione degli elaborati per questa sola modifica.
+
+3. COLLAUDO M15 E OUTPUT DIMOSTRATI
+Esecuzione reale di acquisizione e analisi su NFLX in Termux:
+- Timeframe: M15
+- Periodo Yahoo richiesto: 60d
+- Sedute: 31
+- Barre: 782
+- Prima barra: 2026-11-13 14:30 UTC
+- Ultima barra: 2026-12-29 20:45 UTC
+- Ultima chiusura acquisita: circa 63,030 (valore visualizzato secondo la regola numerica del progetto)
+- Analisi RDX completata.
+
+Output effettivamente prodotti e verificati:
+- Report PDF completo.
+- Quattro grafici PNG delle coppie EMA.
+- Grafico PNG Fibonacci.
+- Report TXT.
+- Report JSON.
+- Manifest con SHA-256.
+Non è stata dimostrata in questa esecuzione la generazione di video, audio o GIF. Non dichiarare tali output disponibili nel flusso M15 finché non siano individuati e collaudati nel codice.
+
+4. RISULTATI E LIMITI DELL'ISPEZIONE DEL BRANCH BUSINESS
+Il branch BUSINESS contiene test e componenti collegati a RDX, grafici e Discovery, tra cui:
+- tests/test_rdx_strategy_pro.py
+- tests/test_telegram_discovery.py
+- tests/test_projection_terminal_labels.py
+- tests/test_trend_chart.py
+- rdx/engine/volume_intelligence.py
+- docs/graphic-output/GRAPH_DESCRIPTION_CONTRACT.md
+- scripts/run_m15_pipeline.py
+
+L'ispezione del tree BUSINESS non ha individuato i moduli sorgente Termux con questi nomi:
+- discovery_m15_data.py
+- telegram_discovery.py
+- rdx_m15_structure.py
+- rdx_strategy_pro.py
+
+Di conseguenza non copiare né ricostruire questi moduli nel branch sulla base dei soli test o di somiglianze nominali. Prima identificare la sorgente corretta e verificare la compatibilità architetturale.
+HEAD BUSINESS osservato durante l'ispezione: ce33cc61e4d376fcc1edd8c3dfcaf7f38dbd71a0 (abbreviato a11e19ed). Verificare nuovamente HEAD prima di ogni futura modifica.
+
+5. REGOLA NUMERICA COMUNE — REQUISITO DA IMPLEMENTARE
+Regola richiesta per SIMULAzionarioSMARTbot, SIMULazionarioBOT e branch BUSINESS:
+- Non mostrare mai più di tre cifre decimali.
+- Esaminare la quarta cifra decimale.
+- Se la quarta cifra è 7, 8 oppure 9, incrementare di uno la terza cifra.
+- Se la quarta cifra è da 0 a 6, troncare dopo la terza cifra.
+- Usare la virgola decimale negli elaborati in italiano.
+Esempi:
+63,0159 -> 63,016
+63,0157 -> 63,016
+63,029998 -> 63,030
+0,171132 -> 0,171
+4,2080 -> 4,208
+
+IMPORTANTE: questa regola è stata definita e memorizzata come requisito, ma NON è ancora stata implementata nel codice. Occorre creare una funzione di formattazione centralizzata, applicarla ai soli valori visualizzati e preservare la precisione dei dati grezzi e dei calcoli. Verificare tutti i percorsi di output (PDF, PNG, TXT, JSON, messaggi e tabelle) e prevenire doppie formattazioni o uso dei valori formattati nei calcoli.
+
+6. MIGLIORIE GRAFICHE E INTERPRETATIVE PROPOSTE — NON ANCORA IMPLEMENTATE
+- Legenda Fibonacci più leggibile e in italiano.
+- Distinzione esplicita tra ritracciamenti interni allo swing ed estensioni esterne.
+- Evitare sovrapposizioni di etichette e valori nel grafico.
+- Commenti interpretativi in italiano fluido, non sigle inglesi rivolte all'utente.
+- Evidenziare in grassetto conferme effettive e dati salienti.
+- Distinguere chiaramente configurazioni in formazione, condizioni in attesa, conferme e invalidazioni.
+- Spiegare la differenza tra contatto intrabar e chiusura della candela.
+- Non chiamare un livello "supporto confermato" per il solo fatto che il prezzo gli si è avvicinato: descrivere una possibile area di reazione finché il comportamento delle barre chiuse non dimostra una difesa.
+Queste sono richieste progettuali da discutere e implementare dopo l'ispezione del layout attuale. Non sono modifiche già installate.
+
+7. PROCEDURA PER I PROSSIMI AGGIORNAMENTI
+- Usare Termux come ambiente di collaudo per il percorso M15.
+- Prima di ogni intervento: identificare file e dipendenze, creare backup e registrare SHA-256.
+- Non cambiare geometria o layout approvati senza esame e autorizzazione.
+- Eseguire test mirati, compilazione e verifica degli output realmente previsti.
+- Aggiornare questo BUSINESS.TXT dopo ogni modifica effettivamente eseguita e verificata in Termux.
+- Separare sempre: FATTO E COLLAUDATO / REQUISITO DEFINITO MA NON IMPLEMENTATO / PROPOSTA / BLOCCO ARCHITETTURALE.
+- Portare modifiche su BUSINESS solo dopo aver identificato la sorgente corretta, verificato differenze e test, e aver concordato l'intervento.
+- Nessun commit di codice, rilascio o deploy non autorizzato.
+
+FINE REGISTRO
