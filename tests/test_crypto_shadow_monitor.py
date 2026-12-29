@@ -8,7 +8,7 @@ from crypto_shadow.monitor import (
 
 BASE=pd.Timestamp("2026-12-01 09:00",tz="Europe/Rome")
 def frame(n=100):
-    idx=pd.date_range(BASE,periods=n,freq="5min")
+    idx=pd.date_range(BASE,periods=n,freq="15min")
     close=[100+i*.12+(i%7)*.03 for i in range(n)]
     return pd.DataFrame({"Open":[x-.02 for x in close],"High":[x+.2 for x in close],
         "Low":[x-.2 for x in close],"Close":close,"Volume":[1000+i for i in range(n)]},index=idx)
@@ -21,17 +21,42 @@ class Factory:
     def __call__(self,symbol):
         x=FakeTicker(self.data); self.instances.append((symbol,x)); return x
 
-def test_yahoo_client_uses_8d_5m_and_closed_bars():
+def test_yahoo_client_uses_31d_15m_and_closed_bars():
     recent_frame=frame()
-    last_closed_open=pd.Timestamp.now(tz="UTC").floor("5min")-pd.Timedelta(minutes=5)
+    last_closed_open=pd.Timestamp.now(tz="UTC").floor("15min")-pd.Timedelta(minutes=15)
     recent_frame.index=pd.date_range(end=last_closed_open,periods=len(recent_frame),freq="5min")
     factory=Factory(recent_frame)
     got=YahooFinanceClient(factory).fetch("ENI.MI")
     assert len(got)==100
-    assert (factory.instances[0][1].calls[0]["end"]-factory.instances[0][1].calls[0]["start"]).days==8
-    assert factory.instances[0][1].calls[0]["interval"]=="5m"
+    assert (factory.instances[0][1].calls[0]["end"]-factory.instances[0][1].calls[0]["start"]).days==31
+    assert factory.instances[0][1].calls[0]["interval"]=="15m"
     assert factory.instances[0][1].calls[0]["auto_adjust"] is False
     assert str(got.index.tz)=="UTC"
+
+
+def test_yahoo_client_falls_back_to_wider_period_and_trims_to_31_days():
+    recent_frame=frame()
+    last_closed_open=pd.Timestamp.now(tz="UTC").floor("15min")-pd.Timedelta(minutes=15)
+    recent_frame.index=pd.date_range(end=last_closed_open,periods=len(recent_frame),freq="15min")
+
+    class FallbackTicker:
+        def __init__(self): self.calls=[]
+        def history(self,**kwargs):
+            self.calls.append(kwargs)
+            if "start" in kwargs:
+                raise RuntimeError("bounded request rejected")
+            assert kwargs["period"]=="3mo"
+            return recent_frame
+
+    ticker=FallbackTicker()
+    client=YahooFinanceClient(lambda symbol:ticker)
+    got=client.fetch("ENI.MI")
+    assert len(ticker.calls)==2
+    assert ticker.calls[0]["interval"]=="15m"
+    assert ticker.calls[1]["period"]=="3mo"
+    assert ticker.calls[1]["interval"]=="15m"
+    assert (pd.Timestamp.now(tz="UTC")-got.index[0]).days<=31
+
 
 def test_quality_gate_rejects_empty_naive_duplicate_and_bad_ohlc():
     with pytest.raises(ValueError,match="yahoo_empty_response"):
@@ -128,8 +153,8 @@ def test_flask_health_and_universe_endpoints():
     client=app.test_client()
     health=client.get("/health")
     assert health.status_code==200
-    assert health.get_json()["interval"]=="5m"
-    assert health.get_json()["service"]=="market-scanner-m5"
+    assert health.get_json()["interval"]=="15m"
+    assert health.get_json()["service"]=="market-scanner-m15"
     payload=client.get("/api/universe").get_json()
     assert payload["italy_count"]==100
     assert len(payload["indices"])==8
