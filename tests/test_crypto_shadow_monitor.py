@@ -34,7 +34,7 @@ def test_yahoo_client_uses_31d_15m_and_closed_bars():
     assert str(got.index.tz)=="UTC"
 
 
-def test_yahoo_client_falls_back_to_wider_period_and_trims_to_31_days():
+def test_yahoo_client_falls_back_to_one_month_and_trims_to_31_days():
     recent_frame=frame()
     last_closed_open=pd.Timestamp.now(tz="UTC").floor("15min")-pd.Timedelta(minutes=15)
     recent_frame.index=pd.date_range(end=last_closed_open,periods=len(recent_frame),freq="15min")
@@ -45,7 +45,7 @@ def test_yahoo_client_falls_back_to_wider_period_and_trims_to_31_days():
             self.calls.append(kwargs)
             if "start" in kwargs:
                 raise RuntimeError("bounded request rejected")
-            assert kwargs["period"]=="3mo"
+            assert kwargs["period"]=="1mo"
             return recent_frame
 
     ticker=FallbackTicker()
@@ -53,7 +53,7 @@ def test_yahoo_client_falls_back_to_wider_period_and_trims_to_31_days():
     got=client.fetch("ENI.MI")
     assert len(ticker.calls)==2
     assert ticker.calls[0]["interval"]=="15m"
-    assert ticker.calls[1]["period"]=="3mo"
+    assert ticker.calls[1]["period"]=="1mo"
     assert ticker.calls[1]["interval"]=="15m"
     assert (pd.Timestamp.now(tz="UTC")-got.index[0]).days<=31
 
