@@ -1,7 +1,7 @@
 """On-demand Yahoo Finance discovery and Excel export.
 
 Discovery is deliberately separate from OHLCV acquisition: this module makes one
-Yahoo Search request and never downloads M5 bars or sends notifications.
+Yahoo Search request and never downloads M15 bars or sends notifications.
 """
 from __future__ import annotations
 
