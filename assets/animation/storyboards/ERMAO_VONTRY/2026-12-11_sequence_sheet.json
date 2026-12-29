@@ -1,0 +1,56 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "character": "ERMAO_VONTRY",
+  "index": "FTSE Italia Mid Cap",
+  "status": "BOZZA_SPEC_ONLY",
+  "master_reference": "assets/characters/ERMAO_VONTRY/Screenshot_2026-11-28-05-53-09-79_40deb401b9ffe8e1df2f1cc5ba480b12.jpg",
+  "master_reference_status": "APPROVED_REFERENCE_REQUIRED",
+  "audio_reference": "assets/characters/ERMAO_VONTRY/ERMAO_ZERO_TITULI_V03_CUT.wav",
+  "audio_verified": false,
+  "render_allowed": false,
+  "fps": 24,
+  "output": {
+    "width": 640,
+    "height": 360,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "continuity": {
+    "costume": "costume azzurro canonico",
+    "body": "template originale muscoloso",
+    "palette": "preservare palette del riferimento",
+    "background": "preservare fondale e ancoraggi",
+    "face_anchors": [
+      "left_eye",
+      "right_eye",
+      "mouth_center",
+      "chin",
+      "shoulders"
+    ]
+  },
+  "phases": [
+    {
+      "id": "01_start",
+      "description": "posa neutra, occhi aperti, bocca REST"
+    },
+    {
+      "id": "02_build",
+      "description": "leggera preparazione espressiva, micro-spostamento spalle"
+    },
+    {
+      "id": "03_peak",
+      "description": "massima intensità della gag, bocca da cue audio solo dopo verifica WAV"
+    },
+    {
+      "id": "04_release",
+      "description": "ritorno controllato alla posa neutra, blink opzionale"
+    }
+  ],
+  "notes": [
+    "Nessun frame PNG prodotto in questa run.",
+    "Nessun audio timing inventato.",
+    "Non promuovere a master definitivo senza approvazione umana."
+  ]
+}

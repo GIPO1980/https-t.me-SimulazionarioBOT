@@ -1,0 +1,68 @@
+{
+  "schema": "simulazionario.character_combo",
+  "schema_version": 1,
+  "asset_id": "FERNAN_DALIO_COMBO_CHE_FINE_MAMMA_MIA_V1",
+  "character": "FERNAN_DALIO",
+  "cue_id": "fernand_che_fine",
+  "display_name": "Che fine che hai fatto, mamma mia oh!",
+  "asset_type": "PRE_RENDERED_MP4_COMBO",
+  "asset_path": "fineMammaMiaOkDalio.mp4",
+  "asset_location": "repository_root",
+  "routing": {
+    "orchestrator": "SYNC_SCENE_ROUTER",
+    "execution_mode": "PLAYBACK_ONLY",
+    "generation_provider": null,
+    "animation_engine": "NONE_PRE_RENDERED",
+    "lip_sync_engine": "NONE_ALREADY_RENDERED",
+    "renderer": "NATIVE_VIDEO_PLAYBACK"
+  },
+  "audio": {
+    "source": "EMBEDDED_IN_MP4",
+    "authority": "EMBEDDED_AUDIO_IS_CANONICAL_FOR_THIS_CLIP",
+    "attach_external_audio": false,
+    "remix_or_replace": false,
+    "duplicate_audio_track": false
+  },
+  "track_ownership": {
+    "video": "PRE_RENDERED_CLIP_EXCLUSIVE",
+    "mouth": "BAKED_IN_CLIP_NO_OVERLAY",
+    "eyes": "BAKED_IN_CLIP_NO_OVERLAY",
+    "expression": "BAKED_IN_CLIP_NO_OVERLAY",
+    "gesture": "BAKED_IN_CLIP_NO_OVERLAY",
+    "camera": "BAKED_IN_CLIP_NO_OVERLAY",
+    "audio": "EMBEDDED_AUDIO_EXCLUSIVE"
+  },
+  "conflict_policy": {
+    "block_provider_regeneration": true,
+    "block_parallel_character_animation": true,
+    "block_external_lipsync": true,
+    "block_external_voiceover": true,
+    "block_duplicate_audio": true,
+    "allow_scene_cut_before_and_after": true,
+    "allow_data_overlay": false
+  },
+  "trigger_policy": {
+    "allowed": "NARRATIVE_DISAPPOINTMENT_OR_COMPASSION_WITH_RELEVANT_CONTEXT",
+    "forbidden": [
+      "NO_TRADE",
+      "EMPTY_SCANNER",
+      "MISSING_DATA",
+      "UNCONFIRMED_SIGNAL",
+      "GENERIC_ERROR"
+    ],
+    "exclusive_gag_owner": "FERNAN_DALIO"
+  },
+  "verification": {
+    "repository_presence": "VERIFIED",
+    "manifest_binding": "DECLARED",
+    "technical_media_validation": "PENDING",
+    "audio_video_sync_review": "PENDING",
+    "telegram_playback_test": "PENDING",
+    "production_approval": "NOT_APPROVED"
+  },
+  "notes": [
+    "This is an already-rendered clip, not an input plate for LTX, SadTalker, LivePortrait, MuseTalk, Hedra or another generator.",
+    "Sync owns scene selection and playback scheduling only; it must not composite competing mouth, camera, expression, gesture or audio tracks over this clip.",
+    "Do not replace the existing MP3 source master. The MP4 is a separate rendered combo asset."
+  ]
+}

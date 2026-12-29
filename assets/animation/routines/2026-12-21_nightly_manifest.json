@@ -1,0 +1,81 @@
+{
+  "schema": "simulazionario.animation.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "branch": "main",
+  "initial_head": "61a290518cf069f96fde6933357bb803b8354dad",
+  "free_only": true,
+  "paid_services_used": false,
+  "audited_blobs": {
+    "sync_engine": "a8c955cdd6e2d7e70551228366aaf75a4b37dea2",
+    "engine": "1909b47ea1059583ff0e3a2b98c182475bae37ed",
+    "mouth_engine": "482592ac4a17a064ebc52b075bc7829291d0d5f6",
+    "lipsync_bridge": "efcb3e399b5b3cd4c6def1f4f5b11d754ac2b04b",
+    "sync_tests": "c6d5a2c137e50df27c921f8d1ff408755fb70787",
+    "mouth_tests": "d10add3a8e48b0e576b914ab42bb2244a83216c6",
+    "lipsync_tests": "8daf7001ff0d7733d861d6b93697179f8430c410",
+    "character_bible": "8fbde8905dab896551b6ae6f2079c252aac77169",
+    "ermao_readme": "5b3d75aa94d2cb9afc8b6e03cc79ec9bd1d8771e",
+    "fernan_readme": "89758870dd2307e371d251e681ddd9ae5c26001a",
+    "sync_status": "7afdd3680c6223453197a98167aa373984611782"
+  },
+  "findings": {
+    "bridge_overlap_rejection": true,
+    "bridge_nonpositive_interval_rejection": true,
+    "tests_present": true,
+    "tests_executed": false,
+    "ermao_master_gate": "DISCREPANCY: README says master not archived/approved; engine profile omits master_approved=false; render blocked operationally",
+    "fernan_master_gate": "BLOCKED_APPROVED_MASTER_MISSING",
+    "rayDalio": "PROVISIONAL_NOT_APPROVED_MASTER"
+  },
+  "assets": {
+    "archive": {
+      "path": "CASTsteamPunk_INTEGRATO.zip",
+      "bytes": 8224511,
+      "git_blob": "c9cb169cadde0c0a5a260026020bda04bcc1926c",
+      "materialized": false,
+      "extracted": false,
+      "crc_verified": false,
+      "pixel_review": false
+    },
+    "ermao_audio": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "bytes": 80204,
+      "git_blob": "c39d4b4cc237548644b5f18d2fa094f2bf2ac084",
+      "ffprobe_this_run": false,
+      "listening": false,
+      "pronunciation_count_verified": false
+    },
+    "ermao_note": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt",
+      "bytes": 383,
+      "git_blob": "4c6db2dcd2592a1d7b34a84ce0a66532b1d9b960"
+    }
+  },
+  "research": {
+    "queries": [
+      "2D animation software sprite sheet MIT license",
+      "open source 2D cutout animation GPL",
+      "lip sync Rhubarb OpenFaceFX"
+    ],
+    "useful_new_repositories": 0,
+    "assets_imported": 0
+  },
+  "outputs": {
+    "png_frames": 0,
+    "contact_sheets": 0,
+    "mp4": 0,
+    "gif": 0,
+    "ffprobe_reports": 0,
+    "visual_audio_qa": false,
+    "sync_verified": false
+  },
+  "metrics": {
+    "cpu_time": null,
+    "gpu_time": null,
+    "peak_ram": null,
+    "render_time": null,
+    "assembly_time": null
+  },
+  "next": "Materialize/extract ZIP; resolve ErMao master gate; run tests; inspect WAV and build aligned frame sequence."
+}

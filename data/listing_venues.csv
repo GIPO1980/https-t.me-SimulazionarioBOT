@@ -1,0 +1,3 @@
+isin,instrument_ticker,listing_ticker,exchange,market,currency,listing_type,is_primary,trading_start_date,provider_symbol,provider_symbol_status
+VGG794831062,LAES,LAES,NASDAQ,Nasdaq Global Select Market,USD,PRIMARY,TRUE,2025-10,LAES,verified
+VGG794831062,LAES,LAES,Euronext Growth Paris,Euronext Growth,EUR,SECONDARY,FALSE,2026-12-02,LAES,official_ticker_verified_provider_alias_unverified

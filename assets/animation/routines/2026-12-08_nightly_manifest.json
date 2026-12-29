@@ -1,0 +1,74 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "version": 1,
+  "date": "2026-12-08",
+  "branch": "main",
+  "repository": "GIPO1980/simulazionario-bot",
+  "free_only": true,
+  "source_resources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "version": "1.14.0",
+      "license": "MIT",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/tag/v1.14.0",
+      "compatibility": "CLI cue generation; Italian phonetic recognizer"
+    },
+    {
+      "name": "OpenFaceFX",
+      "version": "main/0.24.0",
+      "license": "MIT",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX",
+      "compatibility": "Rhubarb cue import, coarticulation, viseme curves"
+    },
+    {
+      "name": "FFmpeg",
+      "version": "environment-dependent",
+      "license": "LGPL/GPL build-dependent",
+      "source": "https://ffmpeg.org/",
+      "compatibility": "mux, scaling, ffprobe; verify build license before redistribution"
+    },
+    {
+      "name": "Pillow/OpenCV",
+      "version": "environment-dependent",
+      "license": "verify installed package license",
+      "source": "https://python-pillow.org/; https://opencv.org/",
+      "compatibility": "deterministic compositing/interpolation"
+    }
+  ],
+  "consulted_files": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/tools/build_combo.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "tests/test_combo_builder.py",
+    "tests/test_animation_evolution_contract.py",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "assets/animation/RHUBARB_OPENFACEFX_INTEGRATION.md"
+  ],
+  "outputs": {
+    "report": "assets/animation/routines/2026-12-08_nightly_report.md",
+    "sequence_sheet": "assets/animation/storyboards/FERNAN_DALIO/COMBO_ODDIO/2026-12-08_sequence_sheet.json"
+  },
+  "render_status": "NOT_RENDERED",
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "blockers": [
+    "Fernan approved bald-crown master not archived",
+    "ErMao ZERO_TITULI WAV bytes not readable through current access",
+    "No local execution/ffprobe/render environment exposed in this run"
+  ],
+  "metrics": {
+    "generation_time_seconds": null,
+    "assembly_time_seconds": null,
+    "cpu_time_seconds": null,
+    "gpu_time_seconds": null,
+    "max_ram_bytes": null,
+    "source_bytes": null,
+    "output_bytes": null
+  },
+  "next_activity": "Recover/verify audio and approved master, then render PNG/contact sheet/MP4 and perform technical+visual/audio QA."
+}

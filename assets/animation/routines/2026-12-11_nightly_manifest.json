@@ -1,0 +1,89 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "schema_version": 1,
+  "run_date": "2026-12-11",
+  "branch": "main",
+  "free_only": true,
+  "paid_services_used": false,
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "tests/test_combo_builder.py",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md"
+  ],
+  "outputs": {
+    "ermao_sequence_sheet": {
+      "path": "assets/animation/storyboards/ERMAO_VONTRY/2026-12-11_sequence_sheet.json",
+      "generated": true,
+      "verified": false
+    },
+    "report": {
+      "path": "assets/animation/routines/2026-12-11_nightly_report.md",
+      "generated": true,
+      "verified": false
+    },
+    "frame_png": {
+      "generated": false,
+      "verified": false
+    },
+    "contact_sheet": {
+      "generated": false,
+      "verified": false
+    },
+    "mp4_640x360": {
+      "generated": false,
+      "verified": false
+    },
+    "gif": {
+      "generated": false,
+      "verified": false
+    },
+    "ffprobe": {
+      "run": false
+    },
+    "visual_audio_qa": {
+      "run": false
+    }
+  },
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav bytes not readable in this run",
+    "approved Fernan bald-crown master not archived",
+    "no local render execution available through GitHub connector"
+  ],
+  "resources": [
+    {
+      "name": "Checkmate",
+      "source": "https://github.com/Checkmate-Studios/Checkmate",
+      "license": "MIT",
+      "version": "main/current",
+      "compatibility": "editor 2D/X-sheet candidate; no production import"
+    },
+    {
+      "name": "OpenShot",
+      "source": "https://github.com/OpenShot/openshot-qt",
+      "license": "GPL-3.0",
+      "version": "main/current",
+      "compatibility": "local editor/compositor candidate; no production import"
+    },
+    {
+      "name": "Omni Lip Sync",
+      "source": "https://github.com/osamaaltaf-pk/Omni-Lip-Sync",
+      "license": "proprietary activation required",
+      "version": "main/current",
+      "compatibility": "excluded by free-only policy"
+    }
+  ],
+  "next_activity": [
+    "recover and ffprobe ErMao WAV",
+    "run bridge/renderer tests",
+    "generate numbered PNG frames and contact sheet",
+    "assemble MP4/GIF and perform technical + visual/audio QA"
+  ]
+}

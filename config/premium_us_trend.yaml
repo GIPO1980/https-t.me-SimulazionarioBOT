@@ -1,0 +1,101 @@
+schema_version: 1
+mode: "USA_PREMIUM"
+universe:
+  source_file: "config.yaml"
+  source_key: "watchlist_us"
+  include_only_equities: true
+  exclude_indexes_and_commodities: true
+
+timeframes:
+  weekly:
+    source: "Yahoo Finance via yfinance"
+    role: "regime alto; conflitto impedisce breakout confermato"
+    minimum_complete_bars: 52
+    lookback: "5y"
+    fallback: "Stooq daily OHLCV aggregated to complete W-FRI bars; EOD only"
+    required_for_confirmation_when_available: true
+  daily:
+    source: "Yahoo Finance via yfinance"
+    role: "trend principale, swing e trendline"
+    lookback: "3mo"
+  1h:
+    preferred_source: "data/equity_price_history_us_recent.jsonl"
+    aggregation_from: "5m"
+    complete_constituent_bars: 12
+    minimum_complete_bars: 8
+    max_age_minutes: 90
+    fallback: "Yahoo Finance via yfinance; report source"
+  15m:
+    preferred_source: "data/equity_price_history_us_recent.jsonl"
+    aggregation_from: "5m"
+    complete_constituent_bars: 3
+    minimum_complete_bars: 8
+    max_age_minutes: 45
+    fallback: "Yahoo Finance via yfinance; report source"
+  5m:
+    preferred_source: "data/equity_price_history_us_recent.jsonl"
+    minimum_complete_bars: 8
+    max_age_minutes: 30
+    fallback: "Yahoo Finance via yfinance; report source"
+  1m:
+    source: "Yahoo Finance via yfinance"
+    role: "timing only; not a macro confirmation"
+    required_for_confirmation: false
+
+collector:
+  script: "equity_price_collector.py"
+  interval: "5m"
+  history_file: "data/equity_price_history_us.jsonl"
+  recent_cache_file: "data/equity_price_history_us_recent.jsonl"
+  render_read_path: "authenticated GitHub Contents API; requires EQUITY_US_HISTORY_TOKEN"
+  append_only: true
+  require_closed_bar: true
+  fields: ["open", "high", "low", "price", "volume", "quote_time", "captured_at", "source"]
+  legacy_close_only_rows_usable_for_ohlc: false
+
+ranking:
+  score_is_probability: false
+  phases:
+    - name: "fresh_confirmed_break"
+      priority: 1
+      max_daily_bars_since_cross: 2
+      max_distance_pct: 2.5
+      weekly_conflict_allowed: false
+    - name: "near_prebreak"
+      priority: 2
+      max_distance_pct: 1.25
+      require_short_tf_pressure: true
+      minimum_scanner_feedback: 2
+      confirmed_breakout: false
+    - name: "fresh_break_partial"
+      priority: 3
+      max_daily_bars_since_cross: 3
+      max_distance_pct: 2.5
+      label: "ROTTURA RECENTE — CONFERME PARZIALI"
+    - name: "other_confirmed"
+      priority: 4
+    - name: "watch"
+      priority: 5
+  tie_breakers:
+    - "higher_technical_score"
+    - "smaller_absolute_trendline_distance"
+    - "more_recent_cross"
+
+scanner_evidence:
+  primary: "/TOP → /trend USA"
+  supporting:
+    - "/LONG"
+    - "/SHORT"
+    - "/CANDELE"
+    - "/fake"
+    - "/frattale"
+    - "/gap"
+    - "/TOP"
+  rule: "Use /TOP as cross-scanner pre-screen, then /trend USA as the US-only trendline priority pass; the two reports are not yet auto-merged."
+
+safety:
+  no_synthetic_ohlc: true
+  no_missing_price_substitution: true
+  show_effective_source_per_timeframe: true
+  stale_or_incomplete_bars_are_excluded: true
+  no_broker_execution: true

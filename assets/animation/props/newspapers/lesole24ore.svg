@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#f3edda"/><rect x="28" y="28" width="844" height="1144" fill="none" stroke="#171717" stroke-width="3"/>
+<text x="55" y="83" font-family="Georgia,serif" font-size="21" letter-spacing="3" fill="#222">IL QUOTIDIANO ECONOMICO IRRIVERENTE</text>
+<text x="50" y="190" font-family="Georgia,serif" font-weight="bold" font-size="100" fill="#111">LeSòle</text><text x="54" y="270" font-family="Georgia,serif" font-weight="bold" font-size="82" fill="#111">24ore</text>
+<path d="M50 292H850" stroke="#111" stroke-width="8"/><text x="55" y="335" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">EDIZIONE SPECIALE • MERCATI &amp; RETROSCENA</text>
+<rect x="52" y="370" width="796" height="330" fill="#d9d3c3"/><text x="78" y="425" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#222">IL PUNTO DELLA GIORNATA</text>
+<text x="78" y="505" font-family="Georgia,serif" font-size="53" font-weight="bold" fill="#111">La Borsa sale</text><text x="78" y="565" font-family="Georgia,serif" font-size="53" font-weight="bold" fill="#111">ma il conto arriva</text>
+<path d="M90 655L170 610 250 625 330 550 410 575 490 500 570 530 650 455 730 480 810 410" fill="none" stroke="#27634c" stroke-width="9"/>
+<g fill="#222" font-family="Arial,sans-serif" font-size="19"><text x="55" y="755">ANALISI</text><text x="55" y="790">Gli indici brindano, i risparmiatori controllano</text><text x="55" y="820">che il bicchiere non sia un derivato.</text><text x="470" y="755">COMMENTO</text><text x="470" y="790">Spread, utili e promesse:</text><text x="470" y="820">la solita lunga partita.</text></g>
+<path d="M450 735V1080M50 850H850" stroke="#777" stroke-width="2"/>
+<text x="55" y="900" font-family="Georgia,serif" font-size="28" font-weight="bold">IN PRIMO PIANO</text><text x="55" y="950" font-family="Arial,sans-serif" font-size="20">Sette mercati, sette opinioni</text><text x="55" y="985" font-family="Arial,sans-serif" font-size="20">e nessuno che abbia la sfera di cristallo.</text>
+<text x="475" y="900" font-family="Georgia,serif" font-size="28" font-weight="bold">IL GRAFICO</text><path d="M490 1035L550 995 610 1010 670 955 730 980 805 925" fill="none" stroke="#27634c" stroke-width="6"/>
+<text x="55" y="1125" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">SIMULAZIONI, SATIRA E FINANZA • NON È CONSIGLIO DI INVESTIMENTO</text></svg>

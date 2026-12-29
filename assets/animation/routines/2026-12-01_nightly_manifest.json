@@ -1,0 +1,37 @@
+{
+  "schema": "simulazionario.nightly_routine_manifest",
+  "schema_version": 1,
+  "run_date": "2026-12-01",
+  "branch": "main",
+  "base_commit": "eaabf84212d43ee788059216ccea09a9e416ea38",
+  "mode": "audit_preflight_only",
+  "free_only": true,
+  "outputs": {
+    "report": "assets/animation/routines/2026-12-01_nightly_audit.md",
+    "frames": null,
+    "contact_sheet": null,
+    "mp4": null
+  },
+  "sync_verified": false,
+  "render_verified": false,
+  "blockers": [
+    "No local mounted checkout/runtime binaries available",
+    "No executable FFmpeg/Rhubarb/OpenFaceFX available in this run",
+    "Fernan approved master absent; rayDalio.jpeg provisional only",
+    "ErMao audio ffprobe not executed"
+  ],
+  "sources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "status": "candidate",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT",
+      "status": "candidate",
+      "imported": false
+    }
+  ]
+}

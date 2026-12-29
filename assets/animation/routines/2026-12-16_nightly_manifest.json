@@ -1,0 +1,230 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "schema_version": 2,
+  "date": "2026-12-16",
+  "branch": "main",
+  "repository": "GIPO1980/simulazionario-bot",
+  "baseline_commit": "91691696b7d43c59341c30ff30da7f692404e1a8",
+  "mode": "free_only",
+  "commits": {
+    "report": "63e2bbe29a9bda8257156082f2e8b54e1bfe71f8",
+    "ermao_sequence_sheet": "22298693ba83028d70ea296431ed31aaa9c40357",
+    "fernan_character_sheet": "daa95882d6878a1fe044c846ce3fb1909787fef3"
+  },
+  "generated_files": [
+    "assets/animation/routines/2026-12-16_nightly_report.md",
+    "assets/animation/storyboards/ERMAO_VONTRY/2026-12-16_sequence_sheet.json",
+    "assets/animation/storyboards/FERNAN_DALIO/2026-12-16_character_sheet_draft.json",
+    "assets/animation/routines/2026-12-16_nightly_manifest.json"
+  ],
+  "consulted_files": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "tests/test_animation_sync_engine.py",
+    "tests/test_animation_mouth_engine.py",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "assets/animation/ANIMATION_TIMING_STANDARD.md",
+    "assets/animation/ANIMATION_ENGINE_HIERARCHY.md",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "assets/characters/ERMAO_VONTRY/README.md",
+    "assets/characters/ERMAO_VONTRY/VOICE.md",
+    "assets/characters/FERNAN_DALIO/README.md",
+    "assets/animation/routines/2026-12-15_nightly_manifest.json",
+    "assets/animation/routines/2026-12-15_nightly_report.md"
+  ],
+  "assets": {
+    "ermao_audio": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "location": "repository root",
+      "found": true,
+      "size_bytes": 80204,
+      "github_blob_sha": "c39d4b4cc237548644b5f18d2fa094f2bf2ac084",
+      "sha256": "14ab1eaf784fb16c2fdde9dfcea7224db61be6bd72e7ddd0b8676ef2f8b447bb",
+      "container": "RIFF/WAVE",
+      "codec": "PCM integer",
+      "channels": 1,
+      "sample_rate_hz": 24000,
+      "bits_per_sample": 16,
+      "duration_seconds": 1.67,
+      "verification": "GitHub API base64 payload parsed in memory",
+      "ffprobe": false,
+      "listening_qa": false,
+      "pronunciation_count_verified": false,
+      "source_audio": {
+        "path": "ERMAO_V01_LONGCAT_ZERO TITULI serio.wav",
+        "location": "repository root",
+        "found": true,
+        "size_bytes": 253996,
+        "github_blob_sha": "9a774d20e4d315dc204d36e59dd6789cb79386ca",
+        "byte_analysis": false,
+        "note_claim": "source preserved unchanged"
+      }
+    },
+    "ermao_note": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt",
+      "location": "repository root",
+      "found": true,
+      "extract_source_seconds": [
+        2.88,
+        4.55
+      ],
+      "second_pronunciation": true,
+      "candidate_not_final": true
+    },
+    "ermao_reference": {
+      "path": "assets/characters/ERMAO_VONTRY/Screenshot_2026-11-28-05-53-09-79_40deb401b9ffe8e1df2f1cc5ba480b12.jpg",
+      "found": true,
+      "approved_master": false
+    },
+    "cast_archive": {
+      "path": "CASTsteamPunk_INTEGRATO.zip",
+      "found": true,
+      "size_bytes": 8224511,
+      "github_blob_sha": "c9cb169cadde0c0a5a260026020bda04bcc1926c",
+      "zip_entries": 25,
+      "candidates": [
+        {
+          "path": "Ermao_Vontry/template.png",
+          "size_bytes": 741585,
+          "visual_inspection": "PENDING",
+          "approved": false
+        },
+        {
+          "path": "Ermao_Vontry/VOCE.WAV",
+          "size_bytes": 539862,
+          "inspection": "PENDING",
+          "approved": false
+        },
+        {
+          "path": "Fernan_Dalio/template.png",
+          "size_bytes": 738102,
+          "visual_inspection": "PENDING",
+          "approved": false
+        },
+        {
+          "path": "Fernan_Dalio/VOCE.WAV",
+          "size_bytes": 569498,
+          "inspection": "PENDING",
+          "approved": false
+        },
+        {
+          "path": "matrice_inquadrature_e_bocca.csv",
+          "inspection": "PENDING"
+        }
+      ],
+      "imported": false
+    },
+    "fernan_reference": {
+      "path": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+      "found": true,
+      "status": "PROVISIONAL_NOT_APPROVED_MASTER"
+    },
+    "fernan_archive_candidate": {
+      "path": "CASTsteamPunk_INTEGRATO.zip#Fernan_Dalio/template.png",
+      "found": true,
+      "approved": false,
+      "visual_inspection": "PENDING"
+    }
+  },
+  "pipeline": {
+    "ermao_sequence_sheet": "BOZZA_ASSET_CANDIDATE_PENDING_VISUAL_APPROVAL",
+    "fernan_character_sheet": "BOZZA_SPEC_ONLY",
+    "frames_png": false,
+    "contact_sheet": false,
+    "mp4_640x360_h264_aac": false,
+    "gif": false,
+    "ffprobe": false,
+    "visual_audio_qa": false,
+    "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+    "sync_verified": false
+  },
+  "audit_findings": [
+    "Rhubarb cue parser checks monotonic starts but does not explicitly reject ordered overlapping intervals; current test named overlapping only checks out-of-order starts.",
+    "GitHub animation-tests.yml is workflow_dispatch only; no dispatch capability available in this run, so tests were reviewed but not executed."
+  ],
+  "open_source_candidates": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "repository": "DanielSWolf/rhubarb-lip-sync",
+      "version": "v1.14.0",
+      "release_date": "2025-04-03",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "compatible": "timestamped mouth cue generation; Italian accuracy needs validation",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "repository": "OpenFaceFX/OpenFaceFX",
+      "version": "v0.24.0",
+      "release_date": "2026-07-30",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "compatible": "offline coarticulated viseme curves",
+      "imported": false
+    },
+    {
+      "name": "Pencil2D",
+      "repository": "pencil2d/pencil",
+      "version": "v0.7.2",
+      "release_date": "2026-03-13",
+      "license": "GPL-2.0",
+      "license_path": "LICENSE.TXT",
+      "compatible": "2D frame-by-frame animation and timeline review",
+      "imported": false
+    },
+    {
+      "name": "Synfig",
+      "repository": "synfig/synfig",
+      "version": "v1.5.5",
+      "release_date": "2026-03-16",
+      "license": "GPL-3.0",
+      "license_path": "LICENSE",
+      "compatible": "vector/keyframe interpolation and reusable motion layers",
+      "imported": false
+    },
+    {
+      "name": "OpenToonz",
+      "repository": "opentoonz/opentoonz",
+      "version": "not selected",
+      "license": "NOASSERTION",
+      "compatible": "excluded pending full license verification",
+      "imported": false
+    }
+  ],
+  "tests": {
+    "source_reviewed": true,
+    "executed": false,
+    "workflow": ".github/workflows/animation-tests.yml",
+    "workflow_trigger": "workflow_dispatch",
+    "reason": "GitHub connector exposes read operations but no workflow dispatch; no local checkout/runtime"
+  },
+  "resources": {
+    "wall_clock_seconds": null,
+    "cpu_time_seconds": null,
+    "gpu_time_seconds": null,
+    "peak_ram_bytes": null,
+    "source_bytes_verified": 80204,
+    "archive_bytes": 8224511,
+    "output_bytes": 0,
+    "paid_services_or_credits_used": false
+  },
+  "blockers": [
+    "ErMao original template approval not confirmed; archive template candidate requires visual inspection and approval.",
+    "WAV parsed from GitHub base64 but not materialized locally; ffprobe and listening QA pending.",
+    "Fernan approved bald-crown master missing; rayDalio.jpeg must not be used.",
+    "No local renderer/runtime available; no frame export or video render."
+  ],
+  "next_activity": [
+    "Extract and inspect candidate ErMao/Fernan templates from CAST archive in isolated environment.",
+    "Run ffprobe and listening/pronunciation-count QA on ErMao WAV.",
+    "Fix Rhubarb overlap validation with a dedicated regression test and execute the animation test suite.",
+    "Generate key poses and in-betweens, numbered PNGs, contact sheet, then MP4 and ffprobe/visual-audio QA after master approvals."
+  ]
+}

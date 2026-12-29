@@ -1,0 +1,64 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "branch": "main",
+  "repository": "GIPO1980/simulazionario-bot",
+  "free_only": true,
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md"
+  ],
+  "resources": [
+    {
+      "name": "OpenFaceFX",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX",
+      "license": "MIT",
+      "compatibility": "candidate cue generator; not imported"
+    },
+    {
+      "name": "Fanimate",
+      "source": "https://github.com/toonittmedia/fanimate",
+      "license": "MIT/Apache-2.0",
+      "compatibility": "candidate local 2D animator; not imported"
+    },
+    {
+      "name": "Omni Lip Sync",
+      "source": "https://github.com/osamaaltaf-pk/Omni-Lip-Sync",
+      "license": "proprietary activation required",
+      "compatibility": "excluded"
+    }
+  ],
+  "outputs": {
+    "frame_png": {
+      "generated": false,
+      "verified": false
+    },
+    "contact_sheet": {
+      "generated": false,
+      "verified": false
+    },
+    "mp4_640x360": {
+      "generated": false,
+      "verified": false
+    },
+    "ffprobe": {
+      "run": false
+    },
+    "visual_audio_qa": {
+      "run": false
+    }
+  },
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav not readable in this run",
+    "approved Fernan bald-crown master not archived",
+    "no local render execution available through connector"
+  ],
+  "no_originals_overwritten": true
+}

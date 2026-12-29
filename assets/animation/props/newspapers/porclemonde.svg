@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+<rect width="900" height="1200" fill="#f4f0e5"/><rect x="28" y="28" width="844" height="1144" fill="none" stroke="#111" stroke-width="3"/>
+<text x="55" y="82" font-family="Georgia,serif" font-size="19" letter-spacing="3">LE JOURNAL SATIRIQUE DES MARCHÉS</text>
+<text x="50" y="205" font-family="Georgia,serif" font-size="105" font-weight="bold" fill="#111">PorcLeMonde</text>
+<path d="M50 235H850" stroke="#111" stroke-width="7"/><text x="55" y="280" font-family="Georgia,serif" font-size="25">ÉDITION SPÉCIALE • LES MARCHÉS EN QUESTION</text>
+<text x="55" y="370" font-family="Georgia,serif" font-size="58" font-weight="bold">Wall Street sourit,</text><text x="55" y="435" font-family="Georgia,serif" font-size="58" font-weight="bold">l'Europe demande pourquoi</text>
+<rect x="55" y="475" width="790" height="310" fill="#d8d8d2"/>
+<text x="82" y="520" font-family="Arial,sans-serif" font-size="20" letter-spacing="2">LE GRAPHIQUE DU JOUR</text>
+<path d="M95 730V560M95 730H810" stroke="#333" stroke-width="3"/>
+<path d="M110 695L200 650 280 670 360 585 445 625 535 560 620 595 710 535 790 555" fill="none" stroke="#315d78" stroke-width="8"/>
+<g fill="#222" font-family="Georgia,serif" font-size="25"><text x="55" y="850">Les analystes restent prudents.</text><text x="55" y="890">Les investisseurs, eux, lisent les astérisques.</text></g>
+<path d="M450 930V1080M55 925H845" stroke="#777" stroke-width="2"/>
+<text x="55" y="975" font-family="Georgia,serif" font-size="29" font-weight="bold">ÉCONOMIE</text><text x="55" y="1020" font-family="Arial,sans-serif" font-size="19">Les chiffres parlent. Le marché interprète.</text>
+<text x="475" y="975" font-family="Georgia,serif" font-size="29" font-weight="bold">ÉDITORIAL</text><text x="475" y="1020" font-family="Arial,sans-serif" font-size="19">Le doute est notre seule valeur sûre.</text>
+<text x="55" y="1125" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">SIMULAZIONI, SATIRE ET FINANCE • PAS UN CONSEIL FINANCIER</text></svg>

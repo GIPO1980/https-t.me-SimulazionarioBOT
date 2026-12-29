@@ -1,0 +1,90 @@
+{
+  "schema": "simulazionario.nightly_routine_manifest",
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "branch": "main",
+  "free_only": true,
+  "originals_overwritten": false,
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "tests/test_animation_lipsync_bridge.py"
+  ],
+  "resources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "version": "1.14.0",
+      "license": "MIT",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync/releases/tag/v1.14.0",
+      "compatibility": "Rhubarb cue JSON -> SIMULazionario lipsync_bridge",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "version": "0.24.0",
+      "license": "MIT",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX/releases/tag/v0.24.0",
+      "compatibility": "viseme curves / numpy-only; separate runtime",
+      "imported": false
+    },
+    {
+      "name": "FFmpeg",
+      "version": "not verified in runtime",
+      "license": "LGPL/GPL build-dependent",
+      "source": "https://ffmpeg.org/",
+      "compatibility": "MP4 H.264/AAC + ffprobe",
+      "imported": false
+    },
+    {
+      "name": "Pillow/OpenCV",
+      "version": "not verified in runtime",
+      "license": "not imported",
+      "source": "repository workflow",
+      "compatibility": "frame compositing/interpolation",
+      "imported": false
+    }
+  ],
+  "outputs": {
+    "frame_png": {
+      "generated": false,
+      "verified": false
+    },
+    "contact_sheet": {
+      "generated": false,
+      "verified": false
+    },
+    "mp4_640x360": {
+      "generated": false,
+      "verified": false
+    },
+    "gif": {
+      "generated": false,
+      "verified": false
+    },
+    "ffprobe": {
+      "run": false
+    },
+    "visual_audio_qa": {
+      "run": false
+    }
+  },
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav bytes not readable in this run",
+    "Fernan approved bald-crown master not archived",
+    "No local render environment with FFmpeg/Rhubarb/OpenFaceFX available"
+  ],
+  "next_activity": [
+    "SHA-256 + ffprobe ErMao audio",
+    "Run bridge and combo renderer tests",
+    "Generate numbered frames + contact sheet after gates",
+    "Render and perform visual/audio QA"
+  ]
+}

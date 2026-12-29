@@ -1,0 +1,53 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "version": "2026-12-04.v1",
+  "character": "ERMAO_VONTRY",
+  "status": "BOZZA_NOT_RENDERED",
+  "template_constraints": {
+    "identity": "approved muscular ErMao template",
+    "costume": "blue costume/slip, preserve canonical silhouette",
+    "palette": "preserve approved palette",
+    "background": "preserve original approved background",
+    "face_anchors": [
+      "eyes",
+      "mouth",
+      "jaw",
+      "head_center"
+    ],
+    "camera": "locked 640x360 landscape target"
+  },
+  "planned_fps": 24,
+  "stages": [
+    {
+      "id": "01_start",
+      "range": "0.00-0.18",
+      "pose": "neutral face, relaxed shoulders",
+      "eyes": "camera",
+      "mouth": "REST"
+    },
+    {
+      "id": "02_build",
+      "range": "0.18-0.55",
+      "pose": "small forward chest/shoulder emphasis",
+      "eyes": "camera with micro-shift",
+      "mouth": "draft cue placeholder pending audio"
+    },
+    {
+      "id": "03_peak",
+      "range": "0.55-0.85",
+      "pose": "assertive expression, restrained chin lift",
+      "eyes": "camera",
+      "mouth": "ZERO_TITULI cue placeholder pending audio"
+    },
+    {
+      "id": "04_release",
+      "range": "0.85-end",
+      "pose": "return to neutral, one blink only if supported by timing",
+      "eyes": "camera",
+      "mouth": "REST"
+    }
+  ],
+  "interpolation": "local/open-source compositing only; preserve anchors; no generative redesign",
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "approval": "NOT_APPROVED"
+}

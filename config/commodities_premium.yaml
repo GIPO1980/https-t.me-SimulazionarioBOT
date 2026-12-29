@@ -1,0 +1,166 @@
+# SIMULazionario PREMIUM commodities — safety-first registry.
+# This file is declarative. No provider is authorized by its presence.
+# Keep all collection disabled until each certificate ISIN passes the KID gate.
+policy_version: 2
+reviewed_at: "2026-11-29"
+collection_enabled: false
+# The four keys below are permanent commodity identities. ISINs and futures
+# are product/contract versions and must never be treated as permanent aliases.
+identity_policy:
+  stable_underlying_keys:
+    - natural_gas
+    - gold
+    - crude_oil
+    - silver
+  isin_is_versioned_product_identifier: true
+  future_contract_is_versioned_mapping: true
+  auto_adopt_new_isin: false
+  auto_adopt_new_future: false
+  preserve_superseded_product_versions: true
+  require_effective_dates_for_version_changes: true
+  on_isin_or_underlying_change: BLOCK_AND_REVIEW
+  on_future_or_roll_rule_change: BLOCK_AND_REVIEW
+  new_version_initial_status: PENDING_VERIFICATION
+  history_policy: APPEND_ONLY
+  require_fresh_official_kid_for_each_isin: true
+default_status: BLOCKED
+required_mapping_status: VERIFIED
+require_usage_rights_approval: true
+allow_silent_fallback: false
+allow_price_substitution: false
+allow_synthetic_prices: false
+
+instruments:
+  natural_gas:
+    display_name: "Natural Gas"
+    isin: "IT0005732695"
+    fineco_snapshot_url: "https://www.finecobank.com/pvt/trading/snapshot/IT0005732695.HICERT"
+    kid_search_url: "https://it.finecobank.com/servizi-di-investimento/documentazione-strumenti-fineco-certificati-fineco/"
+    certificate_description: "FBK FIXLEV 4x LG NATGAS 29/12/2026"
+    kid_pdf_url: "https://images.fineco.it/cert/IT0005732695_k.pdf"
+    vorvel_product_url: "https://vorvel.aws.mssg.it/it/hitmtf_info_cert/det/CERTIT0005732695"
+    final_terms_url: "https://images.fineco.it/cert/IT0005732695_f.pdf"
+    kid_sha256: null
+    kid_checked_at: null
+    last_trading_day: "2026-12-23"
+    last_trading_day_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732695"
+    last_trading_day_source_type: "VORVEL_PRODUCT_DETAIL_PENDING_KID_CROSSCHECK"
+    kid_status: "PENDING_TEXT_CROSSCHECK"
+    status: BLOCKED
+    block_reason: "Vorvel identity and certificate last-trading-day date recorded; KID text cross-check and provider usage-rights approval remain pending"
+    candidate_future:
+      exchange: "NYMEX/CME"
+      root_symbol: "NG"
+      contract_code: "NGF27"
+      contract_mapping_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732695"
+      contract_mapping_verified: true
+      approved: false
+  gold:
+    display_name: "Gold"
+    isin: "IT0005732448"
+    fineco_snapshot_url: "https://www.finecobank.com/pvt/trading/snapshot/IT0005732448.HICERT"
+    kid_search_url: "https://it.finecobank.com/servizi-di-investimento/documentazione-strumenti-fineco-certificati-fineco/"
+    certificate_description: "FBK FIXLEV 4x LG GOLD 01/02/2027"
+    kid_pdf_url: "https://images.fineco.it/cert/IT0005732448_k.pdf"
+    vorvel_product_url: "https://vorvel.aws.mssg.it/it/hitmtf_info_cert/det/CERTIT0005732448"
+    final_terms_url: "https://images.fineco.it/cert/IT0005732448_f.pdf"
+    kid_sha256: null
+    kid_checked_at: null
+    last_trading_day: "2027-01-27"
+    last_trading_day_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732448"
+    last_trading_day_source_type: "VORVEL_PRODUCT_DETAIL_PENDING_KID_CROSSCHECK"
+    kid_status: "PENDING_TEXT_CROSSCHECK"
+    status: BLOCKED
+    block_reason: "Vorvel identity and certificate last-trading-day date recorded; KID text cross-check and provider usage-rights approval remain pending"
+    candidate_future:
+      exchange: "COMEX/CME"
+      root_symbol: "GC"
+      contract_code: "GCG7"
+      contract_mapping_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732448"
+      contract_mapping_verified: true
+      approved: false
+  crude_oil:
+    display_name: "Crude Oil"
+    isin: "IT0005732505"
+    fineco_snapshot_url: "https://www.finecobank.com/pvt/trading/snapshot/IT0005732505.HICERT"
+    kid_search_url: "https://it.finecobank.com/servizi-di-investimento/documentazione-strumenti-fineco-certificati-fineco/"
+    certificate_description: "FBK FIXLEV 4x LG OIL 22/12/2026"
+    kid_pdf_url: "https://images.fineco.it/cert/IT0005732505_k.pdf"
+    vorvel_product_url: "https://vorvel.aws.mssg.it/it/hitmtf_info_cert/det/CERTIT0005732505"
+    final_terms_url: "https://images.fineco.it/cert/IT0005732505_f.pdf"
+    kid_sha256: null
+    kid_checked_at: null
+    last_trading_day: "2026-12-17"
+    last_trading_day_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732505"
+    last_trading_day_source_type: "VORVEL_PRODUCT_DETAIL_PENDING_KID_CROSSCHECK"
+    kid_status: "PENDING_TEXT_CROSSCHECK"
+    status: BLOCKED
+    block_reason: "Vorvel identity and certificate last-trading-day date recorded; KID text cross-check and provider usage-rights approval remain pending"
+    candidate_future:
+      exchange: "NYMEX/CME"
+      root_symbol: "CL"
+      contract_code: "CLF7"
+      contract_mapping_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732505"
+      contract_mapping_verified: true
+      approved: false
+  silver:
+    display_name: "Silver"
+    isin: "IT0005732752"
+    fineco_snapshot_url: "https://www.finecobank.com/pvt/trading/snapshot/IT0005732752.HICERT"
+    kid_search_url: "https://it.finecobank.com/servizi-di-investimento/documentazione-strumenti-fineco-certificati-fineco/"
+    certificate_description: "FBK FIXLEV 4x LG SILVER 01/01/2027"
+    kid_pdf_url: "https://images.fineco.it/cert/IT0005732752_k.pdf"
+    vorvel_product_url: "https://vorvel.aws.mssg.it/it/hitmtf_info_cert/det/CERTIT0005732752"
+    final_terms_url: "https://images.fineco.it/cert/IT0005732752_f.pdf"
+    kid_sha256: null
+    kid_checked_at: null
+    last_trading_day: "2026-12-29"
+    last_trading_day_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732752"
+    last_trading_day_source_type: "VORVEL_PRODUCT_DETAIL_PENDING_KID_CROSSCHECK"
+    kid_status: "PENDING_TEXT_CROSSCHECK"
+    status: BLOCKED
+    block_reason: "Vorvel identity and certificate last-trading-day date recorded; KID text cross-check and provider usage-rights approval remain pending"
+    candidate_future:
+      exchange: "COMEX/CME"
+      root_symbol: "SI"
+      contract_code: "SIF7"
+      contract_mapping_source: "https://www.vorvel.eu/it/hitmtf_info_cert/det/CERTIT0005732752"
+      contract_mapping_verified: true
+      approved: false
+
+sources:
+  cme_public_website:
+    role: "manual_contract_reference_only"
+    status: "NOT_AUTHORIZED_FOR_AUTOMATED_COLLECTION"
+    delayed_quotes_minutes_minimum: 10
+    notes: "Public delayed website is reference-only; verify separate data licensing before automated or derived use."
+  eia:
+    role: "official_energy_fundamentals_and_available_energy_series"
+    status: "CONTEXT_ONLY_UNTIL_SERIES_QUALIFIED"
+    api_key_required: true
+    free_of_charge: true
+    assets: ["natural_gas", "crude_oil"]
+  alpha_vantage:
+    role: "complementary_spot_and_historical_series"
+    status: "NOT_A_FUTURES_FEED"
+    free_tier_limits_must_be_checked: true
+  stooq:
+    role: "candidate_historical_provider"
+    status: "NOT_QUALIFIED"
+  yahoo_yfinance:
+    role: "exploratory_cross_check_only"
+    status: "NOT_PRIMARY_NOT_APPROVED_FOR_PREMIUM"
+
+activation_gate:
+  required_evidence:
+    - official_kid
+    - final_terms_or_prospectus
+    - exact_underlying_identity
+    - index_methodology_if_applicable
+    - exchange_contract_specification
+    - contract_month_or_roll_rule
+    - currency_unit_multiplier
+    - source_timestamp_and_timezone
+    - provider_usage_rights
+    - data_quality_test
+    - per_isin_approval

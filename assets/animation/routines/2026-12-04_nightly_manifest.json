@@ -1,0 +1,70 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "version": "2026-12-04.v1",
+  "branch": "main",
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt"
+  ],
+  "resources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "status": "candidate_not_imported",
+      "compatibility": "bridge-compatible pending runtime binary"
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT",
+      "source": "https://github.com/benziha/OpenFaceFX",
+      "status": "candidate_not_imported",
+      "compatibility": "experimental; isolate before production"
+    },
+    {
+      "name": "FFmpeg",
+      "license": "LGPL/GPL depending on build",
+      "source": "https://ffmpeg.org/",
+      "status": "workflow_dependency_not_imported",
+      "compatibility": "mux/ffprobe when runtime available"
+    }
+  ],
+  "inputs": {
+    "ermao_audio": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+    "ermao_note": "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt",
+    "fernan_master": "missing_approved_master"
+  },
+  "outputs": {
+    "report": "assets/animation/routines/2026-12-04_nightly_report.md",
+    "sequence_sheet": "assets/animation/storyboards/ERMAO_VONTRY/2026-12-04_sequence_sheet.json",
+    "frames": {
+      "generated": false,
+      "verified": false
+    },
+    "contact_sheet": {
+      "generated": false,
+      "verified": false
+    },
+    "mp4_640x360": {
+      "generated": false,
+      "verified": false
+    },
+    "ffprobe": {
+      "executed": false
+    }
+  },
+  "blockers": [
+    "ErMao WAV bytes not readable/available in this run",
+    "Fernan approved bald-crown master absent"
+  ],
+  "sync_verified": false,
+  "approval": "NOT_APPROVED"
+}

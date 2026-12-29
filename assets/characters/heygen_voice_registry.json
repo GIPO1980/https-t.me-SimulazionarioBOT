@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "project": "SIMULazionario",
+  "checked_at": "2026-11-28",
+  "heygen_workspace": {
+    "connected": true,
+    "private_voices_found": 0,
+    "public_italian_native_voices_found": 0,
+    "public_voices_available": {
+      "portuguese": [
+        {
+          "voice_id": "d703f08d1ef34302a36945aa3efc7b3f",
+          "name": "Murilo - Bright & Articulate",
+          "language": "pt",
+          "locale": "pt-BR",
+          "status": "ACTIVE"
+        },
+        {
+          "voice_id": "9ce5f601f9e04382bb26141d5a3f839d",
+          "name": "Afonso - Warm & Resonant",
+          "language": "pt",
+          "locale": "pt-BR",
+          "status": "ACTIVE"
+        }
+      ],
+      "english": [
+        {
+          "voice_id": "f49763c1a284420b8f25f16472d8738e",
+          "name": "Garret - Bold & Persuasive",
+          "language": "en",
+          "locale": "en-US",
+          "status": "ACTIVE"
+        },
+        {
+          "voice_id": "4270665fc47f44aa989c093bb3dc2b99",
+          "name": "Janet - Warm & Approachable",
+          "language": "en",
+          "locale": "en-US",
+          "status": "ACTIVE"
+        },
+        {
+          "voice_id": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+          "name": "Wade - Resonant & Narrative",
+          "language": "en",
+          "locale": "en-US",
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "voice_design_attempt": {
+      "character": "ERMAO_VONTRY",
+      "result": "plan_upgrade_required",
+      "retryable": false,
+      "created_voice": false,
+      "checked_at": "2026-11-28"
+    },
+    "tts_test": {
+      "character": "ERMAO_VONTRY",
+      "voice_id": "d703f08d1ef34302a36945aa3efc7b3f",
+      "voice_name": "Murilo - Bright & Articulate",
+      "status": "HISTORICAL_ONLY_NOT_AN_APPROVED_ASSET",
+      "duration_seconds": 8.0723,
+      "language": "it",
+      "text": "Ascoltate… il mercato non si convince con le chiacchiere. Servono livelli, conferme e disciplina. Zero tituli!",
+      "audio_url": "https://resource2.heygen.ai/text_to_speech/bffd9a84366a42b49a278a34b5dae786/d703f08d1ef34302a36945aa3efc7b3f/id=51594531c73b446b930e3d01fd5c3fea.wav",
+      "human_listening": "PENDING",
+      "historical_status": "GENERATED"
+    },
+    "free_quota": {
+      "status": "INSUFFICIENT_MONTHLY_FREE_SPEECH_ALLOWANCE",
+      "retryable": false,
+      "action": "STOP; no more generation calls and no paid upgrade"
+    },
+    "plan_constraint": "No custom voice design/cloning on Free. Public instant voices can generate speech, but monthly free speech allowance is currently insufficient for further tests.",
+    "status": "HISTORICAL_ONLY_DO_NOT_USE",
+    "do_not_call": true
+  },
+  "characters": [
+    {
+      "id": "GIPO",
+      "display_name": "GIPO",
+      "voice_id": null,
+      "voice_type": "existing_sample",
+      "status": "SAMPLE_ARCHIVED_NOT_LISTENED",
+      "sample": "assets/characters/GIPO/jolly.opus",
+      "profile": "Ironico e brillante; parametri acustici da definire dopo ascolto.",
+      "test_phrase": "STELLACADENTIS"
+    },
+    {
+      "id": "GEORGE_COLOMBO",
+      "display_name": "GEORGE COLOMBO",
+      "voice_id": null,
+      "voice_type": "existing_sample",
+      "status": "SAMPLE_ARCHIVED_NOT_LISTENED",
+      "sample": "assets/characters/GEORGE_COLOMBO/commenda.opus",
+      "profile": "Italiano; maschile maturo, caldo e conversazionale, registro medio/medio-basso; detective pacato, metodico, curioso. Voce originale, non imitativa.",
+      "test_phrase": "Mi perdoni… c'è un piccolo particolare che vorrei ricontrollare. La media a cinquanta periodi sembra confermare il movimento, ma il volume… ecco, il volume non ha ancora detto la stessa cosa. Possiamo dare un'altra occhiata?"
+    },
+    {
+      "id": "STEFAN_INHO",
+      "display_name": "STEFAN INHO",
+      "voice_id": null,
+      "voice_type": "existing_sample",
+      "status": "SAMPLE_ARCHIVED_NOT_LISTENED",
+      "sample": "assets/characters/STEFAN_INHO/voce Stefan Inho.opus",
+      "profile": "Precisione e chiarezza; timbro, ritmo, accento e cadenza da definire dopo ascolto.",
+      "test_phrase": null
+    },
+    {
+      "id": "FERNAN_DALIO",
+      "display_name": "FERNAN DALIO",
+      "voice_id": "f49763c1a284420b8f25f16472d8738e",
+      "voice_type": "public_instant",
+      "status": "LEGACY_HEYGEN_NOT_AUTHORIZED",
+      "sample": null,
+      "profile": "Reazioni enfatiche e teatrali; timbro, lingua e accento da definire.",
+      "test_phrase": "ODDDDDIIIIOOOO!",
+      "voice_name": "Garret - Bold & Persuasive",
+      "operational": false
+    },
+    {
+      "id": "ELENA_ARUTTOB",
+      "display_name": "ELENA ARUTTOB",
+      "voice_id": "4270665fc47f44aa989c093bb3dc2b99",
+      "voice_type": "public_instant",
+      "status": "LEGACY_HEYGEN_NOT_AUTHORIZED",
+      "sample": null,
+      "profile": "Italiano con inflessione brianzola naturale e comprensibile; conduzione informativa, chiara e autorevole.",
+      "test_phrase": "Buongiorno. Partiamo dai fatti e vediamo che cosa sta succedendo davvero sul titolo.",
+      "voice_name": "Janet - Warm & Approachable",
+      "operational": false
+    },
+    {
+      "id": "ERMAO_VONTRY",
+      "display_name": "ERMAO VONTRY",
+      "voice_id": "d703f08d1ef34302a36945aa3efc7b3f",
+      "voice_type": "public_instant",
+      "status": "LEGACY_HEYGEN_NOT_AUTHORIZED",
+      "sample": null,
+      "profile": "Italiano con accento portoghese marcato ma comprensibile; maschile adulto, pieno e autorevole; carismatico, assertivo e ironico.",
+      "test_phrase": "Ascoltate… il mercato non si convince con le chiacchiere. Servono livelli, conferme e disciplina. Se il frattale ci dà una struttura, la rispettiamo. Se manca la conferma, aspettiamo. Semplice.",
+      "voice_name": "Murilo - Bright & Articulate",
+      "usage_policy": {
+        "scope": "RECURRING_CHARACTER_VOICE_NOT_CATCHPHRASE_ONLY",
+        "principle": "ErMao's voice is available for context-appropriate dialogue throughout the video/story; 'Zero tituli!' is one signature catchphrase, not the only permitted spoken moment.",
+        "activation_scenarios": [
+          "Frattali scanner: introduce the scan, comment on its findings, explain a candidate or the absence of a valid setup.",
+          "NO TRADE outcome: explain in character why confirmations are missing or why waiting is preferable.",
+          "Signature catchphrase: use 'Zero tituli!' selectively when the scene and joke call for it."
+        ],
+        "production_note": "Create a reusable bank of short context-specific lines and trigger rules; do not force the catchphrase into every scene."
+      },
+      "operational": false
+    },
+    {
+      "id": "DONROPLI_IVO",
+      "display_name": "DONROPLI IVO",
+      "voice_id": "a3a4aa242aaf431ea8ec2c4b3bb332fa",
+      "voice_type": "public_instant",
+      "status": "LEGACY_HEYGEN_NOT_AUTHORIZED",
+      "sample": null,
+      "profile": "Italiano; maschile adulto, profondo, caldo e leggermente graffiato; medio-basso; teatrale e provocatorio con misura.",
+      "test_phrase": "Signori, calma… qui non serve fare gli eroi. Prima guardiamo i numeri, poi decidiamo chi ha davvero il coraggio di entrare sul mercato.",
+      "voice_name": "Wade - Resonant & Narrative",
+      "operational": false
+    },
+    {
+      "id": "LA_TRANFA_DI_SPADE",
+      "display_name": "LA TRANFA DI SPADE",
+      "voice_id": "4270665fc47f44aa989c093bb3dc2b99",
+      "voice_type": "shared_public_voice_reference",
+      "status": "LEGACY_HEYGEN_NOT_AUTHORIZED",
+      "sample": "assets/characters/ELENA_ARUTTOB/janet_original.wav",
+      "profile": "Riferimento timbrico Janet — Warm & Approachable; resa desiderata in italiano naturale senza accento inglese. Identità interpretativa autonoma da definire; non confondere con Elena Aruttob, che conserva l'inflessione brianzola.",
+      "test_phrase": "Un momento, controlliamo bene prima di trarre conclusioni.",
+      "voice_name": "Janet - Warm & Approachable",
+      "notes": "Condivide il campione originale Janet con Elena come riferimento timbrico. Non duplicare né modificare il WAV. La trasformazione in italiano senza accento inglese è da realizzare e ascoltare; nessun cloning o generazione ulteriore finché la quota HeyGen Free è insufficiente.",
+      "operational": false
+    }
+  ],
+  "policy": {
+    "voice_cloning_requires_explicit_speaker_authorization": true,
+    "public_repository_audio_is_not_consent": true,
+    "do_not_upload_private_audio_to_public_repo_without_explicit_permission": true,
+    "approval_requires_human_listening": true
+  },
+  "provider_policy": {
+    "status": "RETIRED_DO_NOT_USE",
+    "effective_date": "2026-11-28",
+    "scope": "ALL_SIMULAZIONARIO_CHARACTERS_AND_AUDIO",
+    "do_not_call": true,
+    "do_not_use_for": [
+      "TTS",
+      "voice_design",
+      "voice_cloning",
+      "tests",
+      "fallbacks",
+      "regeneration",
+      "variants"
+    ],
+    "approved_engine_order": [
+      "LongCat",
+      "Google Colab (emergency fallback only)"
+    ],
+    "forbidden_engine": "HeyGen",
+    "historical_data_only": true,
+    "note": "Keep legacy IDs/results only for audit; never invoke HeyGen. LongCat Italian TTS and free quota still require validation."
+  }
+}

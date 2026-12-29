@@ -1,0 +1,32 @@
+{
+  "schema":"simulazionario.nightly_routine_manifest",
+  "schema_version":1,
+  "date":"2026-12-07",
+  "branch":"main",
+  "free_only":true,
+  "originals_overwritten":false,
+  "consulted_paths":[
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "media/videos/characters/CHARACTER_BIBLE.md"
+  ],
+  "resources":[
+    {"name":"Rhubarb Lip Sync","version":"1.14.0","license":"MIT","source":"https://github.com/DanielSWolf/rhubarb-lip-sync/releases/tag/v1.14.0","compatibility":"Rhubarb cue JSON -> lipsync_bridge","imported":false},
+    {"name":"OpenFaceFX","version":"0.24.0","license":"MIT","source":"https://github.com/OpenFaceFX/OpenFaceFX/releases/tag/v0.24.0","compatibility":"viseme curves / separate runtime","imported":false},
+    {"name":"FFmpeg","version":"not verified","license":"LGPL/GPL build-dependent","source":"https://ffmpeg.org/","compatibility":"H.264/AAC + ffprobe","imported":false},
+    {"name":"Pillow/OpenCV","version":"not verified","license":"not imported","source":"repository workflow","compatibility":"frame compositing/interpolation","imported":false}
+  ],
+  "outputs":{"frame_png":{"generated":false,"verified":false},"contact_sheet":{"generated":false,"verified":false},"mp4_640x360":{"generated":false,"verified":false},"gif":{"generated":false,"verified":false},"ffprobe":{"run":false},"visual_audio_qa":{"run":false}},
+  "blockers":[
+    "ERMAO_ZERO_TITULI_V03_CUT.wav bytes not readable/discoverable in this run",
+    "Fernan approved bald-crown master not archived",
+    "No local render execution or visual/audio review available through the connector"
+  ],
+  "next_activity":["recover and verify ErMao audio","run bridge and renderer tests locally","generate frames and contact sheet","render and perform visual/audio QA"]
+}

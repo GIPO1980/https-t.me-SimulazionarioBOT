@@ -1,0 +1,65 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "version": 1,
+  "character": "FERNAN_DALIO",
+  "movement": "COMBO_ODDIOO",
+  "status": "BOZZA_SPEC_ONLY",
+  "master_reference": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+  "master_reference_status": "PROVISIONAL_NOT_APPROVED_MASTER",
+  "render_allowed": false,
+  "audio_reference": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+  "fps": 24,
+  "output": {
+    "width": 640,
+    "height": 360,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "stages": [
+    {
+      "id": "01_start",
+      "label": "PRESSIONE",
+      "visual_constraints": [
+        "cranio superiore completamente calvo",
+        "capelli solo laterali",
+        "corpo robusto con pancia pronunciata",
+        "posa neutra coerente"
+      ]
+    },
+    {
+      "id": "02_build",
+      "label": "PANICO",
+      "visual_constraints": [
+        "sguardo allarmato",
+        "spalle e mani in tensione",
+        "nessuna variazione di identità o costume"
+      ]
+    },
+    {
+      "id": "03_peak",
+      "label": "ROTTURA",
+      "visual_constraints": [
+        "evento sincronizzato al frame audio definito dopo ffprobe",
+        "nessuna deformazione del volto",
+        "camera stabile"
+      ]
+    },
+    {
+      "id": "04_release",
+      "label": "ESPLOSIONE",
+      "visual_constraints": [
+        "quattro swing completi del capello secondo specifica",
+        "assestamento finale",
+        "fondale e palette invariati"
+      ]
+    }
+  ],
+  "qa_required": [
+    "ffprobe audio/video",
+    "controllo drift",
+    "revisione frame-by-frame",
+    "revisione audio originale",
+    "approvazione umana del layout"
+  ],
+  "note": "Non usare rayDalio.jpeg come master definitivo. Questa scheda è preparatoria."
+}

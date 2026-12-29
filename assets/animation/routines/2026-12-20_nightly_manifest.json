@@ -1,0 +1,96 @@
+{
+  "schema": "simulazionario.animation.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "branch": "main",
+  "free_only": true,
+  "paid_services_used": false,
+  "audited_blobs": {
+    "sync_engine": "a8c955cdd6e2d7e70551228366aaf75a4b37dea2",
+    "engine": "1909b47ea1059583ff0e3a2b98c182475bae37ed",
+    "mouth_engine": "482592ac4a17a064ebc52b075bc7829291d0d5f6",
+    "lipsync_bridge": "efcb3e399b5b3cd4c6def1f4f5b11d754ac2b04b",
+    "lipsync_tests": "8daf7001ff0d7733d861d6b93697179f8430c410",
+    "character_bible": "media/videos/characters/CHARACTER_BIBLE.md",
+    "ermao_character": "assets/characters/ERMAO_VONTRY/README.md",
+    "fernan_character": "assets/characters/FERNAN_DALIO/README.md"
+  },
+  "archive": {
+    "path": "CASTsteamPunk_INTEGRATO.zip",
+    "git_blob": "c9cb169cadde0c0a5a260026020bda04bcc1926c",
+    "base64_characters": 11148783,
+    "downloaded_as_base64": true,
+    "decoded": false,
+    "extracted": false,
+    "member_crc_verified": false,
+    "pixel_review": false
+  },
+  "bridge": {
+    "overlap_rejection_present": true,
+    "zero_length_rejection_present": true,
+    "regression_tests_present": true,
+    "test_suite_executed": false
+  },
+  "assets": {
+    "ermao_audio": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "ffprobe": false,
+      "listening": false,
+      "pronunciation_count_verified": false
+    },
+    "fernan_master": {
+      "status": "BLOCKED_APPROVED_MASTER_MISSING",
+      "rayDalio_jpeg": "PROVISIONAL_NOT_APPROVED_MASTER"
+    }
+  },
+  "research": [
+    {
+      "project": "pencil2d/pencil",
+      "version": "0.7.2",
+      "license": "GPL-2.0",
+      "source": "https://github.com/pencil2d/pencil",
+      "imported": false,
+      "compatibility": "manual raster/vector frame animation"
+    },
+    {
+      "project": "synfig/synfig",
+      "version": "1.5.x; exact release to pin before adoption",
+      "license": "GPL-3.0-or-later",
+      "source": "https://github.com/synfig/synfig",
+      "imported": false,
+      "compatibility": "vector tweening and bitmap cut-out"
+    },
+    {
+      "project": "chrisnurse/chitchat-animation",
+      "version": "not pinned",
+      "license": "MIT (README claim; verify at pinned commit)",
+      "source": "https://github.com/chrisnurse/chitchat-animation",
+      "imported": false,
+      "compatibility": "viseme sprite-sheet calibration reference"
+    },
+    {
+      "project": "Tiddybub/2d-assets",
+      "version": "main; pin commit before adoption",
+      "license": "CC0 claimed per pack; inspect SOURCE per pack",
+      "source": "https://github.com/Tiddybub/2d-assets",
+      "imported": false,
+      "compatibility": "generic 2D reference assets only"
+    }
+  ],
+  "outputs": {
+    "png_frames": 0,
+    "contact_sheets": 0,
+    "mp4": 0,
+    "gif": 0,
+    "ffprobe_reports": 0,
+    "visual_audio_qa": false,
+    "sync_verified": false
+  },
+  "metrics": {
+    "cpu_time": null,
+    "gpu_time": null,
+    "peak_ram": null,
+    "render_time": null,
+    "assembly_time": null
+  }
+}

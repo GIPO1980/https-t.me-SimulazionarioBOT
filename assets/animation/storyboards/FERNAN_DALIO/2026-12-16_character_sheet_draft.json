@@ -1,0 +1,75 @@
+{
+  "schema": "simulazionario.character_sheet_draft",
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "character": "FERNAN_DALIO",
+  "status": "BOZZA_SPEC_ONLY",
+  "market_role": "Dow Jones",
+  "master_reference": {
+    "path": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+    "status": "PROVISIONAL_NOT_APPROVED_MASTER",
+    "render_allowed": false
+  },
+  "archive_candidate": {
+    "path": "CASTsteamPunk_INTEGRATO.zip#Fernan_Dalio/template.png",
+    "entry_size_bytes": 738102,
+    "visual_inspection": "PENDING",
+    "human_approval": "NOT_CONFIRMED"
+  },
+  "canonical_design": {
+    "scalp": "completamente calvo nella parte centrale e superiore",
+    "hair": "abbondanti, spettinati e appuntiti esclusivamente ai lati",
+    "body": "robusto/normale con pancia pronunciata; non eccessivamente obeso",
+    "height": "coerente con Elena Aruttob ed ErMao Vontry",
+    "style": "caricatura cartoon espressiva, non fotorealistica"
+  },
+  "harmonization_contract": {
+    "common_engine": "assets/animation/sync_engine.py + engine.py + mouth_engine.py + providers/lipsync_bridge.py",
+    "layers": [
+      "body_and_head_master",
+      "mouth_visemes",
+      "mouth_emotion_overlay",
+      "eyes_and_pupils",
+      "eyelids_and_blink",
+      "eyebrows",
+      "sweat_and_effects",
+      "hair_and_special_gag",
+      "background",
+      "camera"
+    ],
+    "anchors": "da misurare sul master approvato; nessuna coordinata inventata",
+    "masks_and_pivots": "da calibrare su copia versionata",
+    "palette_and_background": "da campionare dal master approvato; non dedurre da rayDalio.jpeg",
+    "original_protection": "immutabile; ogni derivato con versione e manifest"
+  },
+  "sequence_candidate": {
+    "audio": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+    "stages": [
+      {
+        "id": "01_start",
+        "purpose": "posa neutra coerente con master calvo ai lati"
+      },
+      {
+        "id": "02_alert_build",
+        "purpose": "allerta crescente, sguardo e sopracciglia"
+      },
+      {
+        "id": "03_oddio_peak",
+        "purpose": "esclamazione ODDDDIIIIOOOO con bocca guidata dai cue reali"
+      },
+      {
+        "id": "04_release",
+        "purpose": "rilascio emotivo e ritorno a posa stabile"
+      }
+    ],
+    "frame_generation": "PENDING_MASTER_APPROVAL"
+  },
+  "render_allowed": false,
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "approval_required": true,
+  "blockers": [
+    "master originale approvato non archiviato",
+    "template Fernan nell'archivio CAST non ancora ispezionato",
+    "ancoraggi e maschere non calibrati"
+  ]
+}

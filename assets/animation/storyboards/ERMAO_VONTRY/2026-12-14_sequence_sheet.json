@@ -1,0 +1,43 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "schema_version": 1,
+  "character": "ERMAO_VONTRY",
+  "status": "BOZZA_SPEC_ONLY",
+  "master_reference": "assets/characters/ERMAO_VONTRY/Screenshot_2026-11-28-05-53-09-79_40deb401b9ffe8e1df2f1cc5ba480b12.jpg",
+  "audio_reference": "assets/characters/ERMAO_VONTRY/ERMAO_ZERO_TITULI_V03_CUT.wav",
+  "audio_verified": false,
+  "fps": 24,
+  "target_output": "640x360",
+  "stages": [
+    {
+      "id": "01_start",
+      "purpose": "posa neutra coerente con il template muscoloso, costume azzurro, volto ancorato"
+    },
+    {
+      "id": "02_build",
+      "purpose": "incremento controllato della reazione, spalle e sopracciglia, bocca ancora solo su cue verificati"
+    },
+    {
+      "id": "03_peak",
+      "purpose": "massima intensità della battuta; evento subordinato al frame audio reale"
+    },
+    {
+      "id": "04_release",
+      "purpose": "rilascio e ritorno a posa stabile per montaggio successivo"
+    }
+  ],
+  "continuity_constraints": [
+    "identità e proporzioni invarianti",
+    "costume azzurro invariato",
+    "palette e fondale invariati",
+    "ancoraggi occhi/bocca invariati",
+    "nessun morphing o generazione di testo"
+  ],
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "render_allowed": true,
+  "notes": [
+    "non forzare durata audio",
+    "non dichiarare SYNC_VERIFIED senza render e revisione visiva/audio",
+    "sequence sheet da approvare umanamente"
+  ]
+}

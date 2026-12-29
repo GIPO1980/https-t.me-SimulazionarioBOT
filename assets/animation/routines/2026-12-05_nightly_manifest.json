@@ -1,0 +1,54 @@
+{
+  "schema": "simulazionario.nightly_run_manifest",
+  "schema_version": 1,
+  "run_date_local": "2026-12-05",
+  "branch": "main",
+  "repo": "GIPO1980/simulazionario-bot",
+  "free_only": true,
+  "paid_services_used": false,
+  "generated_outputs": [],
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "characters": {
+    "ERMAO_VONTRY": {
+      "audio_path": "assets/characters/ERMAO_VONTRY/ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "audio_bytes_verified": false,
+      "ffprobe_run": false,
+      "render_blocker": "binary audio not readable/available in this run"
+    },
+    "FERNAN_DALIO": {
+      "audio_path": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+      "audio_documented": true,
+      "approved_master_present": false,
+      "provisional_reference": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+      "render_blocker": "approved bald-crown master missing"
+    }
+  },
+  "open_source_candidates": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "version": "1.14.0",
+      "license": "MIT",
+      "compatibility": "cue generation for providers/lipsync_bridge.py",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX",
+      "version": "current public repository",
+      "license": "MIT",
+      "compatibility": "openfacefx.track curves consumed by providers/lipsync_bridge.py",
+      "imported": false
+    }
+  ],
+  "runtime_metrics": {
+    "render_time_seconds": null,
+    "assembly_time_seconds": null,
+    "cpu_gpu_time": null,
+    "max_ram": null,
+    "source_bytes": null,
+    "output_bytes": null,
+    "ffprobe": false,
+    "visual_audio_review": false
+  }
+}

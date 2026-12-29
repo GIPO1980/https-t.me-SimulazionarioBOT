@@ -1,0 +1,35 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "character": "FERNAN_DALIO",
+  "status": "BOZZA_SPEC_ONLY",
+  "master_reference": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+  "master_reference_status": "PROVISIONAL_NOT_APPROVED_MASTER",
+  "render_allowed": false,
+  "identity_locks": [
+    "cranio superiore completamente calvo",
+    "capelli abbondanti e appuntiti solo ai lati",
+    "corpo robusto con pancia pronunciata",
+    "nessuna trasformazione del volto o del costume",
+    "palette e fondale invariati tra i frame"
+  ],
+  "sequence": [
+    {"id":"01_start","pose":"neutral frontal","expression":"neutral","camera":"locked","mouth":"REST","eyes":"camera"},
+    {"id":"02_build","pose":"slight torso recoil","expression":"nervous concern","camera":"locked","mouth":"pre-impact open","eyes":"micro-shift right"},
+    {"id":"03_peak","pose":"comic shock with controlled arm lift","expression":"ODDDIOO peak","camera":"locked","mouth":"wide open","eyes":"widened"},
+    {"id":"04_release","pose":"settle to sturdy stance","expression":"recovering disbelief","camera":"locked","mouth":"REST","eyes":"camera"}
+  ],
+  "interpolation": {
+    "method": "deterministic_local_compositing",
+    "preferred_tools": ["Pillow", "OpenCV", "FFmpeg"],
+    "fps": 24,
+    "output": "640x360"
+  },
+  "audio_gate": {
+    "file": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+    "duration_checked": false,
+    "ffprobe_checked": false,
+    "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA"
+  }
+}

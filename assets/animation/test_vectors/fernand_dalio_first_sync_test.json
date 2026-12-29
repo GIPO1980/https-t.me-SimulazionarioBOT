@@ -1,0 +1,16 @@
+{
+  "character": "FERNAN_DALIO",
+  "duration_seconds": 2.5,
+  "audio_reference": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+  "sync_status": "DRAFT_MANUAL_CUES_NOT_AUDIO_ALIGNED",
+  "events": [
+    {"id":"mouth-rest-in","track":"mouth","channel":"mouth","start":0.0,"end":0.18,"value":{"viseme":"REST"}},
+    {"id":"mouth-closed","track":"mouth","channel":"mouth","start":0.18,"end":0.42,"value":{"viseme":"CLOSED"}},
+    {"id":"mouth-open","track":"mouth","channel":"mouth","start":0.42,"end":1.55,"value":{"viseme":"OPEN_A","note":"manual placeholder cue"}},
+    {"id":"mouth-release","track":"mouth","channel":"mouth","start":1.55,"end":1.9,"value":{"viseme":"REST"}},
+    {"id":"eyes-widen","track":"eyes","channel":"eye_gaze","start":0.25,"end":1.6,"value":{"gaze":"camera","widen":0.65}},
+    {"id":"blink-1","track":"blink","channel":"blink_left_right","start":1.65,"end":1.78,"value":{"closed":true}},
+    {"id":"anxious-expression","track":"expression","channel":"face_expression","start":0.0,"end":2.5,"value":{"preset":"FERNAN_ANXIOUS","intensity":0.55}},
+    {"id":"camera-gentle-push","track":"camera","channel":"camera_zoom","start":0.35,"end":2.25,"value":{"from":1.0,"to":1.035,"ease":"smooth"}}
+  ]
+}

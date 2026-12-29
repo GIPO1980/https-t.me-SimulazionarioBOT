@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="319" viewBox="0 0 820 319">
+<title>SIMULazionario logo and Telegram handle</title>
+<rect width="820" height="319" fill="#fff"/>
+<g stroke="#e4e8ed" stroke-width="1">
+<path d="M0 0V319"/><path d="M40 0V319"/><path d="M80 0V319"/><path d="M120 0V319"/><path d="M160 0V319"/><path d="M200 0V319"/><path d="M240 0V319"/><path d="M280 0V319"/><path d="M320 0V319"/><path d="M360 0V319"/><path d="M400 0V319"/><path d="M440 0V319"/><path d="M480 0V319"/><path d="M520 0V319"/><path d="M560 0V319"/><path d="M600 0V319"/><path d="M640 0V319"/><path d="M680 0V319"/><path d="M720 0V319"/>
+<path d="M0 0H750"/><path d="M0 40H750"/><path d="M0 80H750"/><path d="M0 120H750"/><path d="M0 160H750"/><path d="M0 200H750"/><path d="M0 240H750"/><path d="M0 280H750"/><path d="M0 320H750"/>
+</g>
+<g fill="none" stroke="#20b923" stroke-width="8" stroke-linecap="round"><path d="M345 145 C480 145 595 110 696 33"/><path d="M678 25 L720 15 L708 57"/></g>
+<g stroke-width="3">
+<g stroke="#19a832" fill="#19a832"><path d="M211 115V186" stroke-width="3"/><rect x="205" y="130" width="12" height="42"/></g><g stroke="#19a832" fill="#19a832"><path d="M250 103V157" stroke-width="3"/><rect x="244" y="118" width="12" height="25"/></g><g stroke="#d92820" fill="#d92820"><path d="M284 113V164" stroke-width="3"/><rect x="278" y="128" width="12" height="22"/></g><g stroke="#19a832" fill="#19a832"><path d="M321 97V154" stroke-width="3"/><rect x="315" y="112" width="12" height="28"/></g><g stroke="#19a832" fill="#19a832"><path d="M356 83V144" stroke-width="3"/><rect x="350" y="98" width="12" height="32"/></g><g stroke="#d92820" fill="#d92820"><path d="M390 95V154" stroke-width="3"/><rect x="384" y="110" width="12" height="30"/></g><g stroke="#19a832" fill="#19a832"><path d="M425 75V134" stroke-width="3"/><rect x="419" y="90" width="12" height="30"/></g><g stroke="#d92820" fill="#d92820"><path d="M460 87V138" stroke-width="3"/><rect x="454" y="102" width="12" height="22"/></g><g stroke="#19a832" fill="#19a832"><path d="M496 58V122" stroke-width="3"/><rect x="490" y="73" width="12" height="35"/></g><g stroke="#d92820" fill="#d92820"><path d="M531 69V121" stroke-width="3"/><rect x="525" y="84" width="12" height="23"/></g><g stroke="#19a832" fill="#19a832"><path d="M566 40V107" stroke-width="3"/><rect x="560" y="55" width="12" height="38"/></g><g stroke="#19a832" fill="#19a832"><path d="M601 27V91" stroke-width="3"/><rect x="595" y="42" width="12" height="35"/></g><g stroke="#19a832" fill="#19a832"><path d="M636 14V83" stroke-width="3"/><rect x="630" y="29" width="12" height="40"/></g>
+</g>
+<text x="35" y="215" font-family="Arial,sans-serif" font-size="145" font-weight="bold" fill="#f5bf00" stroke="#111" stroke-width="5" paint-order="stroke fill">$</text>
+<text x="150" y="207" font-family="Arial,sans-serif" font-size="82" font-weight="900" fill="#111">SIMULazionario</text><text x="710" y="165" font-family="Arial,sans-serif" font-size="31" font-weight="bold" fill="#111">®</text>
+<path d="M150 225H700" stroke="#50c85b" stroke-width="2" opacity=".6"/>
+<circle cx="180" cy="275" r="27" fill="#229ed9"/><path d="M164 275l33-14-7 27-9-7-6 7 1-12z" fill="#fff"/>
+<text x="220" y="288" font-family="Arial,sans-serif" font-size="36" font-weight="bold" fill="#123d83">@SIMULazionarioBot</text>
+<path d="M210 303 Q430 285 690 301" stroke="#168ee8" stroke-width="4" fill="none"/>
+</svg>

@@ -1,0 +1,73 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "date": "2026-12-14",
+  "branch": "main",
+  "repo": "GIPO1980/simulazionario-bot",
+  "free_only": true,
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md"
+  ],
+  "outputs": {
+    "report": "assets/animation/routines/2026-12-14_nightly_report.md",
+    "sequence_sheet": "assets/animation/storyboards/ERMAO_VONTRY/2026-12-14_sequence_sheet.json",
+    "frames": {
+      "generated": false,
+      "verified": false
+    },
+    "contact_sheet": {
+      "generated": false,
+      "verified": false
+    },
+    "mp4_640x360": {
+      "generated": false,
+      "verified": false
+    },
+    "ffprobe": {
+      "executed": false,
+      "verified": false
+    },
+    "sync_verified": false
+  },
+  "resources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "compatibility": "external cue generator; not imported"
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT",
+      "compatibility": "viseme curves; not imported"
+    },
+    {
+      "name": "FFmpeg/ffprobe",
+      "license": "open-source",
+      "compatibility": "mux and verification; not executed here"
+    },
+    {
+      "name": "Pillow/OpenCV",
+      "license": "open-source",
+      "compatibility": "compositing/frame export; not executed here"
+    }
+  ],
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav unavailable as readable bytes",
+    "approved Fernan bald-crown master not archived",
+    "no local render execution available through GitHub connector"
+  ],
+  "next_activity": [
+    "SHA-256 + ffprobe on ErMao WAV",
+    "audio-driven cue generation",
+    "numbered PNG frames",
+    "contact sheet",
+    "MP4 render and QA"
+  ]
+}

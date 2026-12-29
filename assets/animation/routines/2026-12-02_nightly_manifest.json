@@ -1,0 +1,52 @@
+{
+  "schema": "simulazionario.nightly_run_manifest",
+  "schema_version": 1,
+  "run_date": "2026-12-02",
+  "branch": "main",
+  "free_only": true,
+  "render_verified": false,
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "statuses": {
+    "ermao": "BLOCKED_PREREQUISITE_AUDIO_NOT_FOUND",
+    "fernan": "BLOCKED_APPROVED_MASTER_NOT_ARCHIVED",
+    "pipeline": "PREPARED_NOT_RENDERED"
+  },
+  "consulted_files": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "media/videos/characters/CHARACTER_BIBLE.md"
+  ],
+  "outputs": [],
+  "resources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "compatibility": "bridge input JSON; external executable required",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT",
+      "source": "https://github.com/ambershark/openfacefx",
+      "compatibility": "bridge coarticulation track; Python runtime required",
+      "imported": false
+    }
+  ],
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav not found/discoverable on main during this run",
+    "Fernan approved bald-crown master not archived"
+  ],
+  "next_activity": [
+    "ffprobe + SHA-256 on exact ErMao WAV",
+    "ErMao storyboard and frame export",
+    "contact sheet review",
+    "MP4 640x360 H.264/AAC assembly and QA"
+  ]
+}

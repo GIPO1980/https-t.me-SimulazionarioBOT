@@ -1,0 +1,305 @@
+{
+  "database": "SIMULazionario Asset Registry",
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-30",
+  "purpose": "Registro centrale dei personaggi, delle location, degli item, delle scene e dei collegamenti tra asset. GitHub è la fonte di verità.",
+  "rules": {
+    "stable_ids": "Ogni entità riceve un ID permanente e univoco. Non riutilizzare ID cancellati o rinominare gli ID per cambiare il nome visibile.",
+    "single_master_asset": "Creare un solo asset master completo quando possibile; riutilizzarlo in scene diverse tramite camera, crop, zoom, posa, illuminazione ed effetti.",
+    "backgrounds": "Preferire asset isolati con trasparenza quando lo sfondo non è necessario. Le location sono entità separate e riutilizzabili.",
+    "relationships": "Collegare scene e varianti agli ID degli asset, non duplicare i file master.",
+    "status_values": [
+      "planned",
+      "reference",
+      "candidate",
+      "approved",
+      "production",
+      "archived",
+      "missing"
+    ],
+    "truthfulness": "Non segnare un asset approved finché il file non è stato generato, controllato e approvato. Non inventare percorsi o file mancanti.",
+    "paths": "I percorsi sono relativi alla radice del repository. Ogni asset può avere più file/varianti, ma un solo master designato."
+  },
+  "characters": [
+    {
+      "id": "CHAR_TRANFA",
+      "name": "LA TRANFA DI SPADE",
+      "folder": "assets/characters/LA_TRANFA_DI_SPADE/",
+      "status": "reference",
+      "notes": "Template visivo unico: TRANFY.jpg nel repository TranfyLapDance (commit fissato). Le 100 vignette sono una sequenza, non template alternativi. master_reference.png.jpg è soltanto storico.",
+      "files": [
+        "assets/characters/LA_TRANFA_DI_SPADE/README.md",
+        "assets/characters/LA_TRANFA_DI_SPADE/BASE_TEMPLATE.md",
+        "assets/characters/LA_TRANFA_DI_SPADE/PHRASES.md",
+        "assets/characters/LA_TRANFA_DI_SPADE/VOICE.md",
+        "assets/characters/LA_TRANFA_DI_SPADE/ANIMATION_UP_DOWN_MASTER.md",
+        "assets/characters/LA_TRANFA_DI_SPADE/audio/TRANFA_DOWN_PAOLA_REFERENCE_V02.wav"
+      ],
+      "canonical_master_url": "https://raw.githubusercontent.com/GIPO1980/TranfyLAPdance/b7b51038fc734487dd7dbda378110fc3c256f3ab/TRANFY.jpg",
+      "canonical_master_repository": "GIPO1980/TranfyLAPdance",
+      "sequence_archive_url": "https://github.com/GIPO1980/TranfyLAPdance/blob/b7b51038fc734487dd7dbda378110fc3c256f3ab/TranfyLapDance_vignette.zip"
+    },
+    {
+      "id": "CHAR_ELENA_ARUTTOB",
+      "name": "ELENA ARUTTOB",
+      "folder": "assets/characters/ELENA_ARUTTOB/",
+      "status": "reference",
+      "notes": "Personaggio biondo. Audio Janet presente come riferimento condiviso, non voce finale.",
+      "files": [
+        "assets/characters/ELENA_ARUTTOB/README.md",
+        "assets/characters/ELENA_ARUTTOB/PHRASES.md",
+        "assets/characters/ELENA_ARUTTOB/VOICE.md",
+        "assets/characters/ELENA_ARUTTOB/COMBO_janet_original.wav"
+      ],
+      "market_index_id": "INDEX_DAX40"
+    },
+    {
+      "id": "CHAR_ERMAO_VONTRY",
+      "name": "ERMAO VONTRY",
+      "folder": "assets/characters/ERMAO_VONTRY/",
+      "status": "reference",
+      "notes": "Voce Murillo approvata come direzione vocale; file audio finale non presente nel repository. Combo ZERO TITULI esclusiva.",
+      "files": [
+        "assets/characters/ERMAO_VONTRY/README.md",
+        "assets/characters/ERMAO_VONTRY/PHRASES.md",
+        "assets/characters/ERMAO_VONTRY/VOICE.md"
+      ],
+      "market_index_id": "INDEX_FTSE_MID_CAP"
+    },
+    {
+      "id": "CHAR_GEORGE_COLOMBO",
+      "name": "GEORGE COLOMBO",
+      "folder": "assets/characters/GEORGE_COLOMBO/",
+      "status": "reference",
+      "notes": "Audio presente da ascoltare/catalogare; non classificato qui come voce finale approvata.",
+      "files": [
+        "assets/characters/GEORGE_COLOMBO/README.md",
+        "assets/characters/GEORGE_COLOMBO/VOICE.md",
+        "assets/characters/GEORGE_COLOMBO/COMBO_commenda.opus"
+      ],
+      "market_index_id": "INDEX_EURO_STOXX50"
+    },
+    {
+      "id": "CHAR_GIPO",
+      "name": "GIPO",
+      "folder": "assets/characters/GIPO/",
+      "status": "reference",
+      "notes": "Audio presente da ascoltare/catalogare.",
+      "files": [
+        "assets/characters/GIPO/README.md",
+        "assets/characters/GIPO/COMBO_jolly.opus"
+      ],
+      "market_index_id": "INDEX_FTSEMIB"
+    },
+    {
+      "id": "CHAR_STEFAN_INHO",
+      "name": "STEFAN INHO",
+      "folder": "assets/characters/STEFAN_INHO/",
+      "status": "reference",
+      "notes": "Audio presente da ascoltare/catalogare.",
+      "files": [
+        "assets/characters/STEFAN_INHO/README.md",
+        "assets/characters/STEFAN_INHO/PHRASES.md",
+        "assets/characters/STEFAN_INHO/VOICE.md",
+        "assets/characters/STEFAN_INHO/COMBO_voce Stefan Inho.opus"
+      ],
+      "market_index_id": "INDEX_NASDAQ_COMPOSITE"
+    },
+    {
+      "id": "CHAR_DONROPLI_IVO",
+      "name": "DONROPLI IVO",
+      "folder": "assets/characters/DONROPLI_IVO/",
+      "status": "reference",
+      "notes": "Personaggio censito; nessun audio presente nel repository al momento dell'inventario. Battuta canonica per la panoramica S&P 500: «SONO IO QUELLO COL MERCATO PIÙ GROSSO!»",
+      "files": [
+        "assets/characters/DONROPLI_IVO/README.md",
+        "assets/characters/DONROPLI_IVO/PHRASES.md",
+        "assets/characters/DONROPLI_IVO/VOICE.md"
+      ],
+      "market_index_id": "INDEX_SP500"
+    },
+    {
+      "id": "CHAR_FERNAN_DALIO",
+      "name": "FERNAN DALIO",
+      "folder": "assets/characters/FERNAN_DALIO/",
+      "status": "reference",
+      "notes": "Due audio originali presenti; altre quattro combo previste ma non registrate. Voce e asset da gestire separatamente dalle combo non ancora prodotte.",
+      "files": [
+        "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+        "assets/characters/FERNAN_DALIO/COMBO_che fine che hai fatto mamma mia oh!.mp3"
+      ],
+      "market_index_id": "INDEX_DOW_JONES"
+    }
+  ],
+  "locations": [],
+  "items": [
+    {
+      "id": "ITEM_TRANFA_SWORD_MASTER",
+      "name": "Spada master gigante verticale",
+      "category": "weapon_prop",
+      "status": "planned",
+      "master_file": null,
+      "notes": "Un solo modello completo, grande come un palo della luce, lama/elsa/manico e punta; verticale e piantata nel terreno. Asset isolato/trasparente, senza sfondo superfluo. Da generare e approvare; non esiste ancora un file master verificato.",
+      "reuse_policy": "UP e DOWN usano la stessa spada. Cambiare solo inquadratura: UP crop stretto senza manico/elsa; DOWN campo più largo con parte del manico/elsa e punto di contatto col terreno."
+    },
+    {
+      "id": "ITEM_STEAMPUNK_FRAME",
+      "name": "Cornice Steampunk",
+      "category": "graphic_frame",
+      "status": "reference",
+      "master_file": null,
+      "notes": "Asset strategico da conservare insieme al logo; percorso del file da censire quando verificato."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "SCENE_TRANFA_UP_DOWN",
+      "name": "TRANFA — sequenza UP/DOWN",
+      "status": "planned",
+      "storyboard": "assets/characters/LA_TRANFA_DI_SPADE/ANIMATION_UP_DOWN_MASTER.md",
+      "location_ids": [],
+      "character_ids": [
+        "CHAR_TRANFA"
+      ],
+      "item_ids": [
+        "ITEM_TRANFA_SWORD_MASTER"
+      ],
+      "variants": [
+        {
+          "id": "SCENE_TRANFA_UP",
+          "name": "UP",
+          "output": "up.mp4",
+          "camera": "Ravvicinata sulla lama; manico ed elsa sempre fuori campo."
+        },
+        {
+          "id": "SCENE_TRANFA_DOWN",
+          "name": "DOWN",
+          "output": "down.mp4",
+          "camera": "Più larga; mostra parte del manico/elsa e la spada piantata nel terreno."
+        }
+      ],
+      "notes": "Storyboard archiviato; asset master, immagini e video non ancora generati/approvati. Non inventare una location: il terreno/ambiente è ancora da definire."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "SCENE_TRANFA_UP_DOWN",
+      "type": "features_character",
+      "to": "CHAR_TRANFA"
+    },
+    {
+      "from": "SCENE_TRANFA_UP_DOWN",
+      "type": "reuses_master_item",
+      "to": "ITEM_TRANFA_SWORD_MASTER"
+    },
+    {
+      "from": "SCENE_TRANFA_UP",
+      "type": "camera_variant_of",
+      "to": "SCENE_TRANFA_UP_DOWN"
+    },
+    {
+      "from": "SCENE_TRANFA_DOWN",
+      "type": "camera_variant_of",
+      "to": "SCENE_TRANFA_UP_DOWN"
+    },
+    {
+      "from": "CHAR_GIPO",
+      "type": "presents_index",
+      "to": "INDEX_FTSEMIB",
+      "context": "Indice di riferimento esclusivo di GIPO: FTSE MIB."
+    },
+    {
+      "from": "CHAR_ERMAO_VONTRY",
+      "type": "presents_index",
+      "to": "INDEX_FTSE_MID_CAP",
+      "context": "Indice di riferimento esclusivo di ErMao Vontry: FTSE Italia Mid Cap."
+    },
+    {
+      "from": "CHAR_DONROPLI_IVO",
+      "type": "presents_index",
+      "to": "INDEX_SP500",
+      "context": "Presentazione S&P 500 con la frase «SONO IO QUELLO COL MERCATO PIÙ GROSSO!»"
+    },
+    {
+      "from": "CHAR_FERNAN_DALIO",
+      "type": "presents_index",
+      "to": "INDEX_DOW_JONES",
+      "context": "Indice di riferimento esclusivo di FERNAN DALIO: Dow Jones."
+    },
+    {
+      "from": "CHAR_STEFAN_INHO",
+      "type": "presents_index",
+      "to": "INDEX_NASDAQ_COMPOSITE",
+      "context": "Indice di riferimento esclusivo di STEFAN INHO: Nasdaq Composite."
+    },
+    {
+      "from": "CHAR_ELENA_ARUTTOB",
+      "type": "presents_index",
+      "to": "INDEX_DAX40",
+      "context": "Indice di riferimento esclusivo di ELENA ARUTTOB: DAX 40."
+    },
+    {
+      "from": "CHAR_GEORGE_COLOMBO",
+      "type": "presents_index",
+      "to": "INDEX_EURO_STOXX50",
+      "context": "Indice di riferimento esclusivo di GEORGE COLOMBO: EURO STOXX 50."
+    }
+  ],
+  "pending_cataloguing": [
+    "Censire le location reali e i relativi file master quando definiti.",
+    "Registrare percorsi verificati di loghi e cornice Steampunk.",
+    "Aggiungere per ogni personaggio gli ID delle reference visive master e delle voci/audio, distinguendo reference, candidate e approvate.",
+    "Aggiungere nuovi oggetti e scene solo con ID stabili e collegamenti espliciti."
+  ],
+  "market_indices": [
+    {
+      "id": "INDEX_FTSEMIB",
+      "name": "FTSE MIB",
+      "category": "equity_index",
+      "assigned_character": "GIPO",
+      "notes": "Indice di riferimento canonico di GIPO."
+    },
+    {
+      "id": "INDEX_FTSE_MID_CAP",
+      "name": "FTSE Italia Mid Cap",
+      "category": "equity_index",
+      "assigned_character": "ErMao Vontry",
+      "notes": "Indice di riferimento canonico di ErMao Vontry."
+    },
+    {
+      "id": "INDEX_SP500",
+      "name": "S&P 500",
+      "category": "equity_index",
+      "assigned_character": "IVO",
+      "notes": "Indice di riferimento di IVO; frase canonica: «SONO IO QUELLO COL MERCATO PIÙ GROSSO!»."
+    },
+    {
+      "id": "INDEX_DOW_JONES",
+      "name": "Dow Jones",
+      "category": "equity_index",
+      "assigned_character": "FERNAN DALIO",
+      "notes": "Assegnazione definitiva di Fernan Dalio; non confondere con S&P 500."
+    },
+    {
+      "id": "INDEX_NASDAQ_COMPOSITE",
+      "name": "Nasdaq Composite",
+      "category": "equity_index",
+      "assigned_character": "STEFAN INHO",
+      "notes": "Indice di riferimento canonico di STEFAN INHO."
+    },
+    {
+      "id": "INDEX_DAX40",
+      "name": "DAX 40",
+      "category": "equity_index",
+      "assigned_character": "ELENA ARUTTOB",
+      "notes": "Indice di riferimento canonico di ELENA ARUTTOB."
+    },
+    {
+      "id": "INDEX_EURO_STOXX50",
+      "name": "EURO STOXX 50",
+      "category": "equity_index",
+      "assigned_character": "GEORGE COLOMBO",
+      "notes": "Indice di riferimento canonico di GEORGE COLOMBO."
+    }
+  ]
+}

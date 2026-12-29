@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "project": "SIMULazionario",
+  "run_date": "2026-11-30",
+  "status": "blocked_preflight_only",
+  "sync_verified": false,
+  "render_verified": false,
+  "artifacts": [],
+  "consulted_files": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/production/pipeline.py",
+    "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt"
+  ],
+  "blockers": [
+    "no local checkout / binary access in runtime",
+    "ErMao audio duration/codec not verified with ffprobe",
+    "no approved Fernan master available for visual render"
+  ],
+  "open_source_candidates": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "status": "candidate_not_imported"
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT (per referenced repository LICENSE)",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX",
+      "status": "experimental_review_required"
+    }
+  ]
+}

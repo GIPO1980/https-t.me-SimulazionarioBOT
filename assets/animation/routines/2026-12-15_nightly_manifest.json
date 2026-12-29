@@ -1,0 +1,89 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-15",
+  "branch": "main",
+  "repository": "GIPO1980/simulazionario-bot",
+  "mode": "free_only",
+  "generated_files": [
+    "assets/animation/routines/2026-12-15_nightly_report.md",
+    "assets/animation/routines/2026-12-15_nightly_manifest.json"
+  ],
+  "consulted_files": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "media/videos/characters/CHARACTER_BIBLE.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md"
+  ],
+  "assets": {
+    "ermao_audio": {
+      "path": "assets/characters/ERMAO_VONTRY/ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "found": false,
+      "byte_access": false,
+      "ffprobe": false
+    },
+    "ermao_note": {
+      "query": "ERMAO_ZERO_TITULI_V03_CUT_NOTE",
+      "found": false,
+      "documented_reference": "2.88–4.55 s; WAV PCM mono 24 kHz; 16-bit; second pronunciation; candidate/non-final"
+    },
+    "fernan_audio": {
+      "path": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+      "documented": true
+    },
+    "fernan_reference": {
+      "path": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+      "status": "PROVISIONAL_NOT_APPROVED_MASTER"
+    },
+    "fernan_approved_master": {
+      "found": false
+    }
+  },
+  "pipeline": {
+    "frames_png": false,
+    "contact_sheet": false,
+    "mp4": false,
+    "gif": false,
+    "ffprobe": false,
+    "visual_audio_qa": false,
+    "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA"
+  },
+  "candidate_tools": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "compatibility": "external cue generation; not imported"
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT",
+      "compatibility": "offline viseme curves; not imported"
+    },
+    {
+      "name": "FFmpeg/ffprobe",
+      "license": "open-source",
+      "compatibility": "mux/verification; not executed"
+    },
+    {
+      "name": "Pillow",
+      "license": "open-source",
+      "compatibility": "frame compositing; not executed"
+    },
+    {
+      "name": "OpenCV",
+      "license": "Apache-2.0",
+      "compatibility": "tracking/interpolation; not executed"
+    }
+  ],
+  "blockers": [
+    "ErMao WAV bytes unavailable",
+    "Fernan approved bald-crown master unavailable",
+    "No local render/QA runtime through GitHub connector"
+  ],
+  "next_activity": "Recover audio and note; run SHA-256 + ffprobe; then cue generation, numbered frames, contact sheet, MP4 and QA."
+}

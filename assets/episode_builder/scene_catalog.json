@@ -1,0 +1,176 @@
+{
+  "version": "1.0.0",
+  "description": "Reusable silent visual scene and scanner graphic template catalog. Audio is attached in a separate post-render stage.",
+  "characters": [
+    "GIPO",
+    "ELENA_ARUTTOB",
+    "ERMAO_VONTRY",
+    "DONROPLI_IVO",
+    "GEORGE_COLOMBO",
+    "FERNAN_DALIO",
+    "STEFAN_INHO"
+  ],
+  "scene_templates": [
+    {
+      "id": "CHARACTER_IDLE",
+      "asset_motion": "MOV_IDLE",
+      "audio": "none",
+      "reuse": true,
+      "notes": "Clean neutral pose for intro, listening and transitions."
+    },
+    {
+      "id": "CHARACTER_TALK",
+      "asset_motion": "MOV_TALK",
+      "audio": "post_sync",
+      "reuse": true,
+      "notes": "Silent mouth-motion plate; attach approved voice-over later."
+    },
+    {
+      "id": "CHARACTER_EXPLAIN",
+      "asset_motion": "MOV_EXPLAIN",
+      "audio": "post_sync",
+      "reuse": true,
+      "notes": "Presenter explains a scanner result; chart can be composited beside character."
+    },
+    {
+      "id": "CHARACTER_POINT",
+      "asset_motion": "MOV_POINT",
+      "audio": "post_sync",
+      "reuse": true,
+      "notes": "Character points to a chart overlay."
+    },
+    {
+      "id": "CHARACTER_REACT_POSITIVE",
+      "asset_motion": "MOV_REACT",
+      "audio": "post_sync",
+      "reuse": true,
+      "notes": "Positive reaction only when report supports it."
+    },
+    {
+      "id": "CHARACTER_REACT_CAUTION",
+      "asset_motion": "MOV_REACT",
+      "audio": "post_sync",
+      "reuse": true,
+      "notes": "Cautious reaction for incomplete or conflicting evidence."
+    },
+    {
+      "id": "CHARACTER_HANDOFF",
+      "asset_motion": "MOV_HANDOFF",
+      "audio": "none",
+      "reuse": true,
+      "notes": "Passes to next presenter or scanner graphic."
+    },
+    {
+      "id": "SCANNER_LONG",
+      "renderer": "data_overlay",
+      "audio": "none",
+      "reuse": true,
+      "notes": "LONG report card; show only populated, validated report fields."
+    },
+    {
+      "id": "SCANNER_SHORT",
+      "renderer": "data_overlay",
+      "audio": "none",
+      "reuse": true,
+      "notes": "SHORT report card; show only populated, validated report fields."
+    },
+    {
+      "id": "SCANNER_TREND_BREAK",
+      "renderer": "data_overlay",
+      "audio": "none",
+      "reuse": true,
+      "notes": "Confirmed trendline break only; separate confirmed and developing states visually."
+    },
+    {
+      "id": "SCANNER_NO_TRADE",
+      "renderer": "data_overlay",
+      "audio": "none",
+      "reuse": true,
+      "notes": "No-trade / insufficient confirmation card; list missing confirmations."
+    },
+    {
+      "id": "SCANNER_VOLUME",
+      "renderer": "data_overlay",
+      "audio": "none",
+      "reuse": true,
+      "notes": "Volume, relative volume and divergence panel."
+    },
+    {
+      "id": "SCANNER_RANKING",
+      "renderer": "data_overlay",
+      "audio": "none",
+      "reuse": true,
+      "notes": "Ranked candidates; include score methodology and as-of timestamp."
+    },
+    {
+      "id": "NEWSPAPER_CLOSEUP",
+      "renderer": "existing_newspaper_closeup",
+      "audio": "post_sync",
+      "reuse": true,
+      "notes": "Reuse approved newspaper artwork and close-up plates."
+    },
+    {
+      "id": "ERMAO_ZERO_TITULI",
+      "character": "ERMAO_VONTRY",
+      "trigger": {
+        "direction": "NO_TRADE"
+      },
+      "audio": "approved_character_voice_only",
+      "line": "Zero tituli!",
+      "reuse": true,
+      "notes": "Recurring comic verdict after the scanner has explained why no trade is confirmed; never use for LONG/SHORT or developing signals."
+    },
+    {
+      "id": "FERNAN_MAMMA_MIA_PRE_RENDERED",
+      "character": "FERNAN_DALIO",
+      "asset_id": "FERNAN_DALIO_COMBO_CHE_FINE_MAMMA_MIA_V1",
+      "manifest": "assets/characters/FERNAN_DALIO/ANIMATIONS/02_CHE_FINE_CHE_HAI_FATTO_MAMMA_MIA_OH/combo_manifest.json",
+      "renderer": "pre_rendered_clip",
+      "engine_owner": "SYNC_SCENE_ROUTER",
+      "execution_mode": "PLAYBACK_ONLY",
+      "provider": null,
+      "audio": "embedded_exclusive",
+      "reuse": true,
+      "notes": "Play the approved-source MP4 as one indivisible audiovisual clip. No external lip-sync, voiceover, duplicate audio, generated character motion, or overlapping mouth/eyes/expression/gesture/camera tracks. Narrative disappointment/compassion only; never use for NO_TRADE, empty scanner, missing data or generic errors."
+    }
+  ],
+  "editing_rules": {
+    "default_order": [
+      "CHARACTER_IDLE",
+      "SCANNER_NO_TRADE",
+      "CHARACTER_EXPLAIN",
+      "SCANNER_LONG",
+      "CHARACTER_HANDOFF"
+    ],
+    "audio_added_after_report_validation": true,
+    "do_not_generate_voice_for_unconfirmed_direction": true,
+    "never_infer_missing_prices_or_confirmations": true,
+    "preserve_master_faces": true,
+    "scanner_graphics_from_structured_data": true,
+    "keep_silent_master_plates": true,
+    "no_trade_gag": {
+      "character": "ERMAO_VONTRY",
+      "line": "Zero tituli!",
+      "after_technical_explanation": true,
+      "trigger_only": "direction == NO_TRADE"
+    },
+    "pre_rendered_clip_policy": {
+      "manifest_required": true,
+      "playback_only": true,
+      "embedded_audio_is_exclusive": true,
+      "disable_external_audio": true,
+      "disable_parallel_character_generators": true,
+      "disable_overlapping_character_tracks": [
+        "mouth",
+        "eyes",
+        "blink",
+        "expression",
+        "gesture",
+        "camera",
+        "audio"
+      ],
+      "allow_only_scene_cuts_before_and_after": true,
+      "on_missing_or_invalid_asset": "FAIL_CLOSED_NO_PROVIDER_FALLBACK"
+    }
+  }
+}

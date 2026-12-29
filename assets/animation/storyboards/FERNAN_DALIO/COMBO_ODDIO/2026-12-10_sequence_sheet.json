@@ -1,0 +1,56 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "character": "FERNAN_DALIO",
+  "movement": "COMBO_ODDIO",
+  "status": "BOZZA_SPEC_ONLY",
+  "identity_source": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+  "identity_source_status": "PROVISIONAL_NOT_APPROVED_MASTER",
+  "audio_reference": "assets/characters/FERNAN_DALIO/COMBO_ODDDIOO.mp3",
+  "audio_event": "audio starts exactly on the hair-break frame; do not infer timing without ffprobe/render",
+  "canonical_constraints": [
+    "upper and central scalp completely bald",
+    "abundant spiky hair only at the sides",
+    "robust body with pronounced belly",
+    "cartoon style; preserve proportions and anchors",
+    "do not overwrite rayDalio.jpeg"
+  ],
+  "phases": [
+    {
+      "id": "01_start",
+      "visual": "pressure; stable face; one sweat drop; one residual hair",
+      "approved": false
+    },
+    {
+      "id": "02_build",
+      "visual": "panic rising; more sweat; widened reddened eyes; mouth begins opening",
+      "approved": false
+    },
+    {
+      "id": "03_peak",
+      "visual": "single hair breaks once; tears/sweat in motion; audio event anchor",
+      "approved": false
+    },
+    {
+      "id": "04_release",
+      "visual": "four distinct continuous hair swings; maximum despair; settle into final pose",
+      "approved": false
+    }
+  ],
+  "intermediate_frames": "required for readable four-swing interpolation; not generated in this run",
+  "render_spec": {
+    "width": 640,
+    "height": 360,
+    "fps": 24,
+    "video_codec": "H.264",
+    "audio_codec": "AAC"
+  },
+  "qa_required": [
+    "frame-by-frame visual review",
+    "audio listen-through",
+    "drift check",
+    "ffprobe metadata validation"
+  ],
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA"
+}

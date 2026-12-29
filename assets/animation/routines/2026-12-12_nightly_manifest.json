@@ -1,0 +1,57 @@
+{
+  "schema": "simulazionario.animation_routine_manifest",
+  "version": 1,
+  "run_date": "2026-12-12",
+  "branch": "main",
+  "free_only": true,
+  "paid_credits_used": false,
+  "subscriptions_used": false,
+  "upgrades_used": false,
+  "source_repository": "GIPO1980/simulazionario-bot",
+  "files_created": [
+    "assets/animation/storyboards/ERMAO_VONTRY/2026-12-12_sequence_sheet.json",
+    "assets/animation/routines/2026-12-12_nightly_report.md",
+    "assets/animation/routines/2026-12-12_nightly_manifest.json"
+  ],
+  "assets": {
+    "ermao_visual_reference": {
+      "path": "assets/characters/ERMAO_VONTRY/Screenshot_2026-11-28-05-53-09-79_40deb401b9ffe8e1df2f1cc5ba480b12.jpg",
+      "present": true,
+      "approved_master": false,
+      "license": "repository-owned/reference status",
+      "compatibility": "visual reference only"
+    },
+    "ermao_audio": {
+      "path": "assets/characters/ERMAO_VONTRY/ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "present_in_accessible_listing": false,
+      "ffprobe": "not_run",
+      "status": "blocked"
+    },
+    "fernan_visual": {
+      "path": "assets/characters/FERNAN_DALIO/rayDalio.jpeg",
+      "present": true,
+      "approved_master": false,
+      "status": "provisional_only"
+    }
+  },
+  "tools_registry": [
+    {"name":"Rhubarb Lip Sync","version":"1.14.0","license":"MIT","source":"https://github.com/DanielSWolf/rhubarb-lip-sync","compatibility":"external cue generation for providers/lipsync_bridge.py","imported":false},
+    {"name":"LibreToon","version":"repository latest inspected 2026-12-12","license":"MIT","source":"https://github.com/alvillafm/LibreToon","compatibility":"candidate local 2D animation/compositing","imported":false},
+    {"name":"Randabones","version":"repository latest inspected 2026-12-12","license":"MIT","source":"https://github.com/kyradais/randabones","compatibility":"candidate local skeletal animation","imported":false},
+    {"name":"OpenFaceFX","version":"project-documented","license":"MIT","source":"https://github.com/NumesSanguis/OpenFaceFX","compatibility":"candidate deterministic viseme curves","imported":false}
+  ],
+  "outputs": {
+    "frames_png": {"generated": false},
+    "contact_sheet": {"generated": false},
+    "mp4_360p": {"generated": false},
+    "ffprobe": {"run": false},
+    "visual_audio_qa": {"run": false},
+    "sync_verified": false
+  },
+  "status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav unavailable as readable bytes in this run",
+    "Fernan approved visual master not verified",
+    "local render/ffprobe execution unavailable in this run"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "simulazionario.nightly_manifest",
+  "schema_version": 1,
+  "run_date": "2026-12-13",
+  "branch": "main",
+  "free_only": true,
+  "upgrades_used": false,
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "tests/test_animation_lipsync_bridge.py",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "media/videos/characters/CHARACTER_BIBLE.md"
+  ],
+  "searched_assets": [
+    {
+      "query": "ERMAO_ZERO_TITULI_V03_CUT",
+      "found": false
+    },
+    {
+      "query": "ERMAO_ZERO_TITULI_V03_CUT_NOTE",
+      "found": false
+    }
+  ],
+  "resources": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "license": "MIT",
+      "source": "GitHub",
+      "compatibility": "direct bridge input",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "license": "MIT",
+      "source": "GitHub",
+      "compatibility": "bridge coarticulation/curve output",
+      "imported": false
+    },
+    {
+      "name": "FFmpeg/ffprobe",
+      "license": "open-source",
+      "source": "system toolchain",
+      "compatibility": "mux and verification",
+      "imported": false
+    },
+    {
+      "name": "Pillow/OpenCV",
+      "license": "open-source",
+      "source": "Python ecosystem",
+      "compatibility": "compositing/frame export",
+      "imported": false
+    }
+  ],
+  "outputs": {
+    "report": "assets/animation/routines/2026-12-13_nightly_report.md",
+    "frames": {
+      "generated": false,
+      "verified": false
+    },
+    "contact_sheet": {
+      "generated": false,
+      "verified": false
+    },
+    "mp4_640x360": {
+      "generated": false,
+      "verified": false
+    },
+    "ffprobe": {
+      "executed": false,
+      "verified": false
+    },
+    "qa_visual_audio": {
+      "executed": false,
+      "verified": false
+    }
+  },
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "blockers": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav not available as readable repository file",
+    "approved Fernan bald-crown master not archived",
+    "no local render or visual/audio QA execution through connector"
+  ],
+  "next_activity": [
+    "recover WAV",
+    "run sha256 and ffprobe",
+    "run Rhubarb -> OpenFaceFX bridge",
+    "export numbered PNG frames and contact sheet",
+    "assemble and verify MP4"
+  ]
+}

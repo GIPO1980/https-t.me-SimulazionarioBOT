@@ -1,0 +1,114 @@
+{
+  "schema": "simulazionario.animation.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "branch": "main",
+  "audit_base_commit": "88800d3b0d0e56293ba81274675817928b9c608b",
+  "report_path": "assets/animation/routines/2026-12-17_nightly_report.md",
+  "report_commit": "10ef4d16e6258fb6de7090d805140b0968024e5f",
+  "audit_only": true,
+  "free_only": true,
+  "paid_services_used": false,
+  "source_blobs": {
+    "sync_engine": "a8c955cdd6e2d7e70551228366aaf75a4b37dea2",
+    "engine": "1909b47ea1059583ff0e3a2b98c182475bae37ed",
+    "mouth_engine": "482592ac4a17a064ebc52b075bc7829291d0d5f6",
+    "lipsync_bridge": "5003a22a43c6f8ce7b603446f9d028c659c323be",
+    "bridge_test": "94868a62f5c5f7afba01ae4eac7ac2c2e7e4faeb",
+    "sync_test": "c6d5a2c137e50df27c921f8d1ff408755fb70787",
+    "mouth_test": "d10add3a8e48b0e576b914ab42bb2244a83216",
+    "combo_test": "a6c180fd323e45276c9cd2e785840b727fe53b3c"
+  },
+  "source_inventory": {
+    "ermao_wav": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "bytes": 80204,
+      "git_blob_sha": "c39d4b4cc237548644b5f18d2fa094f2bf2ac084",
+      "binary_sha256_verified": false,
+      "ffprobe_verified": false,
+      "listening_verified": false
+    },
+    "ermao_note": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt",
+      "bytes": 383,
+      "git_blob_sha": "4c6db2dcd2592a1d7b34a84ce0a66532b1d9b960"
+    },
+    "cast_zip": {
+      "path": "CASTsteamPunk_INTEGRATO.zip",
+      "bytes": 8224511,
+      "git_blob_sha": "c9cb169cadde0c0a5a260026020bda04bcc1926c",
+      "archive_contents_inspected": false
+    }
+  },
+  "findings": [
+    {
+      "id": "RHU-OVERLAP-001",
+      "severity": "medium",
+      "status": "confirmed_unfixed",
+      "path": "assets/animation/providers/lipsync_bridge.py",
+      "finding": "Rhubarb parser compares starts but not previous end; monotonic overlapping cues accepted."
+    },
+    {
+      "id": "RHU-ZERO-001",
+      "severity": "low",
+      "status": "confirmed_unfixed",
+      "path": "assets/animation/providers/lipsync_bridge.py",
+      "finding": "Zero-duration cues accepted because end < start rather than end <= start."
+    },
+    {
+      "id": "FERNAN-MASTER-001",
+      "severity": "blocking",
+      "status": "open",
+      "finding": "Fernan approved bald-crown master not archived; rayDalio.jpeg remains provisional."
+    }
+  ],
+  "outputs": {
+    "png_frames": 0,
+    "contact_sheets": 0,
+    "mp4": 0,
+    "gif": 0,
+    "ffprobe_reports": 0,
+    "visual_audio_qa": false,
+    "sync_verified": false
+  },
+  "tests": {
+    "executed": false,
+    "ci_run": false
+  },
+  "tools_researched": [
+    {
+      "name": "Pencil2D",
+      "version": "0.7.2",
+      "source": "https://github.com/pencil2d/pencil",
+      "license": "GPL-2.0",
+      "compatibility": "2D bitmap/vector frame animation",
+      "imported": false
+    },
+    {
+      "name": "Synfig",
+      "version": "1.5.3",
+      "source": "https://github.com/synfig/synfig",
+      "license": "GPL family; verify exact release license before deployment",
+      "compatibility": "vector/keyframe interpolation",
+      "imported": false
+    },
+    {
+      "name": "OpenToonz",
+      "version": "1.8.0",
+      "source": "https://github.com/opentoonz/opentoonz",
+      "license": "not fully verified in this run",
+      "compatibility": "2D animation suite; adoption pending license review",
+      "imported": false
+    }
+  ],
+  "metrics": {
+    "cpu_time": null,
+    "gpu_time": null,
+    "peak_ram": null,
+    "render_time": null,
+    "assembly_time": null,
+    "reason": "No local render environment or media execution in this run."
+  },
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "next": "Extract and inspect ZIP locally; listen/ffprobe/hash ErMao WAV; add Rhubarb overlap/zero-duration tests and fix; then create frames/contact sheet/render."
+}

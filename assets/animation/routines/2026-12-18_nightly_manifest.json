@@ -1,0 +1,140 @@
+{
+  "schema": "simulazionario.animation.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "branch": "main",
+  "audit_base_commit": "a37028c8541571757632907f4fa96832e29de7e3",
+  "report_path": "assets/animation/routines/2026-12-18_nightly_report.md",
+  "report_commit": "d4f083200f2081146645ebb37595a459213acfb2",
+  "free_only": true,
+  "paid_services_used": false,
+  "repository_writes": "report_and_manifest_only",
+  "source_blobs": {
+    "sync_engine": "a8c955cdd6e2d7e70551228366aaf75a4b37dea2",
+    "engine": "1909b47ea1059583ff0e3a2b98c182475bae37ed",
+    "mouth_engine": "482592ac4a17a064ebc52b075bc7829291d0d5f6",
+    "lipsync_bridge": "5003a22a43c6f8ce7b603446f9d028c659c323be"
+  },
+  "ermao_wav": {
+    "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+    "bytes": 80204,
+    "git_blob_sha": "c39d4b4cc237548644b5f18d2fa094f2bf2ac084",
+    "riff_wave": true,
+    "audio_format": 1,
+    "channels": 1,
+    "sample_rate_hz": 24000,
+    "bits_per_sample": 16,
+    "byte_rate": 48000,
+    "data_bytes": 80160,
+    "duration_seconds": 1.67,
+    "note_path": "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt",
+    "ffprobe": false,
+    "listening": false,
+    "pronunciation_count_verified": false,
+    "voice_approved": false
+  },
+  "archive": {
+    "path": "CASTsteamPunk_INTEGRATO.zip",
+    "bytes": 8224511,
+    "git_blob_sha": "c9cb169cadde0c0a5a260026020bda04bcc1926c",
+    "central_directory_entries": 25,
+    "files": 17,
+    "directories": 8,
+    "member_extraction": false,
+    "pixel_audio_review": false,
+    "candidates": [
+      {
+        "path": "Ermao_Vontry/template.png",
+        "uncompressed_bytes": 741585,
+        "crc32": "33cabd64",
+        "status": "CANDIDATE_NOT_VISUALLY_INSPECTED"
+      },
+      {
+        "path": "Ermao_Vontry/VOCE.WAV",
+        "uncompressed_bytes": 539862,
+        "crc32": "22b80a47",
+        "status": "NOT_EXTRACTED"
+      },
+      {
+        "path": "Fernan_Dalio/template.png",
+        "uncompressed_bytes": 738102,
+        "crc32": "8109eba5",
+        "status": "CANDIDATE_NOT_VISUALLY_INSPECTED"
+      },
+      {
+        "path": "Fernan_Dalio/VOCE.WAV",
+        "uncompressed_bytes": 569498,
+        "crc32": "1b8bae69",
+        "status": "NOT_EXTRACTED"
+      },
+      {
+        "path": "matrice_inquadrature_e_bocca.csv",
+        "uncompressed_bytes": 817,
+        "crc32": "021d958a",
+        "status": "NOT_EXTRACTED"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "RHU-OVERLAP-001",
+      "status": "CONFIRMED_UNFIXED",
+      "detail": "Parser compares cue starts but not previous end; monotonic overlapping cues accepted."
+    },
+    {
+      "id": "RHU-ZERO-001",
+      "status": "CONFIRMED_UNFIXED",
+      "detail": "Parser accepts end == start."
+    },
+    {
+      "id": "SYNC-COMPOSITOR-OVERLAP",
+      "status": "IMPLEMENTED_NOT_RUNTIME_TESTED",
+      "detail": "sync_engine checks same-channel overlap after frame quantization."
+    },
+    {
+      "id": "FERNAN-MASTER-001",
+      "status": "OPEN_BLOCKING",
+      "detail": "Approved bald-crown master not archived; rayDalio.jpeg remains provisional."
+    }
+  ],
+  "tools": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "version": "1.14.0",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "license": "MIT",
+      "compatibility": "timestamped 2D mouth cues",
+      "imported": false
+    },
+    {
+      "name": "OpenFaceFX",
+      "version": "0.24.0",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX",
+      "license": "MIT",
+      "compatibility": "Python/NumPy viseme curves and coarticulation",
+      "imported": false
+    }
+  ],
+  "outputs": {
+    "png_frames": 0,
+    "contact_sheets": 0,
+    "mp4": 0,
+    "gif": 0,
+    "ffprobe_reports": 0,
+    "visual_audio_qa": false,
+    "sync_verified": false
+  },
+  "tests": {
+    "executed": false,
+    "ci_run": false
+  },
+  "metrics": {
+    "cpu_time": null,
+    "gpu_time": null,
+    "peak_ram": null,
+    "render_time": null,
+    "assembly_time": null
+  },
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "next": "Extract ZIP and inspect assets; listen/ffprobe ErMao WAV; fix parser overlap and zero-duration validation with regression tests; then render frames and contact sheet."
+}

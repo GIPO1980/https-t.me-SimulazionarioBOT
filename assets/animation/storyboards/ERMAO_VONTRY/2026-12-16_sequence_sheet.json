@@ -1,0 +1,92 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "character": "ERMAO_VONTRY",
+  "status": "BOZZA_ASSET_CANDIDATE_PENDING_VISUAL_APPROVAL",
+  "market_role": "FTSE Italia Mid Cap",
+  "master_candidates": [
+    {
+      "path": "CASTsteamPunk_INTEGRATO.zip#Ermao_Vontry/template.png",
+      "archive_path": "CASTsteamPunk_INTEGRATO.zip",
+      "archive_size_bytes": 8224511,
+      "entry_size_bytes": 741585,
+      "visual_inspection": "PENDING",
+      "human_approval": "NOT_CONFIRMED"
+    },
+    {
+      "path": "assets/characters/ERMAO_VONTRY/Screenshot_2026-11-28-05-53-09-79_40deb401b9ffe8e1df2f1cc5ba480b12.jpg",
+      "status": "REFERENCE_PRESENT_APPROVAL_NOT_CONFIRMED"
+    }
+  ],
+  "required_identity": {
+    "physique": "muscoloso, atletico e scolpito",
+    "costume": "costume slip azzurro",
+    "footwear": "infradito",
+    "proportions": "altezza coerente con Elena Aruttob e Fernan Dalio",
+    "style": "caricatura cartoon coerente con SIMULazionario"
+  },
+  "audio": {
+    "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+    "location": "repository root",
+    "note_path": "ERMAO_ZERO_TITULI_V03_CUT_NOTE.txt",
+    "source_audio": "ERMAO_V01_LONGCAT_ZERO TITULI serio.wav",
+    "note_extract_source_seconds": [
+      2.88,
+      4.55
+    ],
+    "note_says": "seconda pronuncia; candidate cut, non approvato come voce definitiva",
+    "measured": {
+      "container": "RIFF/WAVE",
+      "codec": "PCM integer (format tag 1)",
+      "channels": 1,
+      "sample_rate_hz": 24000,
+      "bits_per_sample": 16,
+      "samples": 40080,
+      "duration_seconds": 1.67,
+      "file_size_bytes": 80204,
+      "sha256": "14ab1eaf784fb16c2fdde9dfcea7224db61be6bd72e7ddd0b8676ef2f8b447bb",
+      "github_blob_sha": "c39d4b4cc237548644b5f18d2fa094f2bf2ac084",
+      "verification_method": "GitHub API base64 bytes parsed in memory",
+      "ffprobe_executed": false
+    },
+    "pronunciation_count_verified": false,
+    "listening_qa": false
+  },
+  "timeline": {
+    "fps": 24,
+    "measured_audio_duration_seconds": 1.67,
+    "theoretical_frame_count": 41,
+    "frame_exported": false,
+    "audio_timing_cues": "PENDING_RHUBARB_AND_LISTENING",
+    "do_not_stretch_audio": true
+  },
+  "ordered_pose_keys": [
+    {
+      "id": "01_start",
+      "purpose": "posa neutra; confermare silhouette, costume azzurro, infradito e ancoraggi dal template approvato"
+    },
+    {
+      "id": "02_build",
+      "purpose": "costruzione della reazione con micro-movimento di spalle/sopracciglia; bocca solo su cue verificati"
+    },
+    {
+      "id": "03_peak",
+      "purpose": "picco della battuta Zero tituli; intensità e forma bocca subordinate al parlato effettivo"
+    },
+    {
+      "id": "04_release",
+      "purpose": "rilascio e ritorno a posa stabile"
+    }
+  ],
+  "interpolation_plan": "Dopo approvazione del template: pose chiave + in-between deterministici, camera e fondale bloccati, livelli occhi/bocca/espressione separati; nessuna deformazione dell'identità.",
+  "render_allowed": false,
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "blockers": [
+    "template originale approvato non ancora confermato/ispezionato",
+    "ascolto e conteggio pronunce non eseguiti",
+    "ffprobe non eseguito",
+    "renderer e QA visiva/audio non disponibili in questa run"
+  ],
+  "approval_required": true
+}

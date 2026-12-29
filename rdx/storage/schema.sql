@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS samples(sample_id TEXT PRIMARY KEY, symbol TEXT NOT NULL, timeframe TEXT NOT NULL, source TEXT NOT NULL, first_bar_utc TEXT NOT NULL, last_bar_utc TEXT NOT NULL, bar_count INTEGER NOT NULL, acquired_at_utc TEXT NOT NULL, frame_sha256 TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS bars(sample_id TEXT NOT NULL REFERENCES samples(sample_id) ON DELETE CASCADE, timestamp_utc TEXT NOT NULL, open REAL NOT NULL, high REAL NOT NULL, low REAL NOT NULL, close REAL NOT NULL, volume REAL NOT NULL, PRIMARY KEY(sample_id,timestamp_utc));

@@ -1,0 +1,1075 @@
+RDX PRE-INSTALL AUDIT · HOME inventory and SQLite schema in read-only mode
+
+[DB] /data/data/com.termux/files/home/M1WEEK.sqlite · 376254464 bytes
+ TABLE M1WEEK_BARS_V2  COLUMNS listing_id,ticker,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE M1WEEK_CHECKPOINTS_V2  COLUMNS listing_id,ticker,window_start,window_end,status,bars_received,bars_inserted,error,updated_utc
+ TABLE M1WEEK_RUNS_V2  COLUMNS run_id,started_utc,finished_utc,status,bars_inserted,errors
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/M1WEEK_PREVIOUS_RUN.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+[DATAFILE] /data/data/com.termux/files/home/NVDA_YAHOO_M5_8D.csv · 67646 bytes
+
+[DB] /data/data/com.termux/files/home/RENDERLIVE_SIMULATED.sqlite · 15392768 bytes
+ TABLE sim_bars_m15  COLUMNS symbol,timestamp,open,high,low,close,volume
+ TABLE sim_bars_m5  COLUMNS symbol,timestamp,open,high,low,close,volume
+
+[DB] /data/data/com.termux/files/home/II_ENGINE_MATRIX_READONLY.sqlite · 1810432 bytes
+ TABLE II_ENGINE_RUNS  COLUMNS run_id,started_at,finished_at,status,description
+ TABLE II_EVENT_OUTCOMES  COLUMNS event_id,horizon_bars,return_pct,mfe_pct,mae_pct,observation_count
+ TABLE II_METRIC_CATALOG  COLUMNS metric_key,metric_name,family,parameters_json,definition_status,validation_status
+ TABLE II_METRIC_VALUES  COLUMNS symbol,timeframe,bar_time,metric_key,metric_value,source_key,run_id
+ TABLE II_PUBLICATION_LOG  COLUMNS publication_id,run_id,target_table,rows_written,publication_status,published_at
+ TABLE II_SIGNAL_EVENTS  COLUMNS event_id,symbol,timeframe,event_time,family,configuration_json,direction,run_id
+ TABLE II_SOURCE_CATALOG  COLUMNS source_key,source_path,table_name,columns_json,mapping_json,ohlcv_candidate,discovered_at
+ TABLE II_UNIVERSE  COLUMNS symbol,timeframe,source_key,source_table,identity_status
+ TABLE II_VALIDATION_RESULTS  COLUMNS validation_id,run_id,scope,test_name,status,details_json
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+[DATAFILE] /data/data/com.termux/files/home/MSC_MACRO5Y/MSC_MULTI_MARKET_76_20261219T223428Z/HISTORICAL_OHLCV.csv · 1376079 bytes
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSC_YF_NEW/msc_state.sqlite · 235732992 bytes
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+[DATAFILE] /data/data/com.termux/files/home/MSC_MACRO5Y/MSC_YF_NEW/MARKET_LISTINGS.csv · 126098 bytes
+[DATAFILE] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_RELEASES/MSCYF_D1_20261219T232121Z/MARKET_LISTINGS_SOURCE_AUDIT.csv · 101121 bytes
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_RELEASES/MSCYF_D1_20261219T232121Z/MSCYF_D1.sqlite · 302297088 bytes
+ TABLE MSCYF_D1_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE MSCYF_INSTRUMENT_RELATIONS  COLUMNS relation_id,source_entity_id,target_entity_id,relation_type,direction,ownership_pct,valid_from,valid_to,evidence_source,evidence_url,confidence,verification_status,notes
+ TABLE MSCYF_MARKET_LISTINGS  COLUMNS audit_row_id,source_audit,listing_json
+ TABLE MSCYF_MASTER_INSTRUMENTS  COLUMNS instrument_number,source_catalog,source_row_json
+ TABLE MSCYF_RELATION_TYPES  COLUMNS relation_type,description
+ TABLE MSCYF_RELEASE_METADATA  COLUMNS key,value
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+ TABLE sqlite_sequence  COLUMNS name,seq
+[DATAFILE] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_RELEASES/MSCYF_D1_ATTRIBUTED_20261219T232737Z/MARKET_LISTINGS_LABELLED.csv · 75808 bytes
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_CLEAN_RELEASES/MSCYF_CLEAN_20261220T002648Z/msc_state_clean.sqlite · 235732992 bytes
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_CLEAN_RELEASES/MSCYF_CLEAN_20261220T002752Z/msc_state_clean.sqlite · 235732992 bytes
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+[DATAFILE] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_CLEAN_RELEASES/MSCYF_CLEAN_20261220T002752Z/MARKET_LISTINGS_CLEAN.csv · 94378 bytes
+[DATAFILE] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_CLEAN_RELEASES/MSCYF_CLEAN_20261220T002752Z/_READBACK/MARKET_LISTINGS_CLEAN.csv · 94378 bytes
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_CLEAN_RELEASES/MSCYF_CLEAN_20261220T002752Z/_READBACK/msc_state_clean.sqlite · 235732992 bytes
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_M1/SOURCE/msc_state_clean.sqlite · 235732992 bytes
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_DAILY_CLEAN/msc_daily_clean_20261220T011018Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_DAILY_CLEAN/msc_state_daily_clean_20261220T011056Z.sqlite · 235732992 bytes
+ TABLE MSCYF_EXCLUDED_DAILY  COLUMNS listing_id,ticker,reason,excluded_at_utc,removed_daily_bars
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_FINAL/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_FINAL/READBACK/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_M1WEEK_FINAL/mscyf_m1week.sqlite · 314314752 bytes
+ TABLE M1WEEK_BARS_V2  COLUMNS listing_id,ticker,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE M1WEEK_CHECKPOINTS_V2  COLUMNS listing_id,ticker,window_start,window_end,status,bars_received,bars_inserted,error,updated_utc
+ TABLE M1WEEK_RUNS_V2  COLUMNS run_id,started_utc,finished_utc,status,bars_inserted,errors
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_M1WEEK_FINAL/mscyf_m1week_20261220T014309259086Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/MSCYF_M1WEEK_FINAL/readback_20261220T014309259086Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/M1WEEK_VERIFY/mscyf_m1week_20261220T014309259086Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/MSC_MACRO5Y/M1WEEK/M1WEEK.sqlite · 36864 bytes
+ TABLE M1_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status
+ TABLE M1_CHECKPOINTS  COLUMNS run_id,group_no,listing_id,ticker,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE M1_METADATA  COLUMNS key,value
+ TABLE M1_RUNS  COLUMNS run_id,start_utc,end_utc,started_utc,completed_utc,status,source_sha256,bars_inserted,errors_total
+
+[DB] /data/data/com.termux/files/home/MATH30_COMMON_FEED_20261221T121617Z/MATH30_FEED_REGISTRY.sqlite · 131072 bytes
+ TABLE EXPERIMENTS  COLUMNS listing_id,panel_source,source_rows,category,ticker,approved_source,mapping_status,provider_status,historical_exclusion_class,historical_exclusion_reason,feed_status
+ TABLE FEATURES  COLUMNS feature_id,feature_name,source_file,source_column,storage_mode
+ TABLE VALIDATION  COLUMNS listing_id,quality_status,quality_rows,missing_ohlc_rows,invalid_ohlc_rows,negative_volume_rows,missing_selected_price_rows,historical_exclusion_class,historical_exclusion_reason,validation_status
+
+[DB] /data/data/com.termux/files/home/MATH30_UNIFIED_20261221T124303Z/MATH30_UNIFIED_RESULTS.sqlite · 3444736 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,first_timestamp,last_timestamp,data_status
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_bytes,source_sha256,listings,observations,method_results,engine_results,spinoff_results,status
+
+[DB] /data/data/com.termux/files/home/MATH30_IMPROVED_20261221T130403Z/MATH30_IMPROVED_RESULTS.sqlite · 28672 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+
+[DB] /data/data/com.termux/files/home/MATH30_IMPROVED_20261221T130456Z/MATH30_IMPROVED_RESULTS.sqlite · 3547136 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+
+[DB] /data/data/com.termux/files/home/MATH30_IMPROVED_20261221T130721Z/MATH30_IMPROVED_RESULTS.sqlite · 3547136 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+
+[DB] /data/data/com.termux/files/home/MATH30_IMPROVED_20261221T131029Z/MATH30_IMPROVED_RESULTS.sqlite · 3547136 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+
+[DB] /data/data/com.termux/files/home/MATH30_IMPROVED_20261221T131232Z/MATH30_IMPROVED_RESULTS.sqlite · 3547136 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+
+[DB] /data/data/com.termux/files/home/MATH30_IMPROVED_20261221T131511Z/MATH30_IMPROVED_RESULTS.sqlite · 3547136 bytes
+ TABLE DELIVERIES  COLUMNS run_id,listing_id,observations,valid_returns,first_timestamp,last_timestamp,median_interval_seconds,gap_limit_seconds,large_gaps
+ TABLE RESULTS  COLUMNS run_id,listing_id,consumer_type,consumer_id,status,payload
+ TABLE RUNS  COLUMNS run_id,source_panel,source_panel_sha256,listings,observations,consumer_count,results_count,gap_multiplier,status,certification
+[DATAFILE] /data/data/com.termux/files/home/OASE_QTEX/20261225T211624Z/QTEX_history_original.csv · 33643 bytes
+[DATAFILE] /data/data/com.termux/files/home/OASE_QTEX/20261225T211624Z/QTEX_history_normalized.csv · 33643 bytes
+
+[DB] /data/data/com.termux/files/home/PR87_DAILY_AUDIT/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/RENDERLIVE_BUILD/render_archive.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/RENDERLIVE_BUILD/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/DSM_WORK/dsm_structures.sqlite · 2232446976 bytes
+ TABLE dsm_evidence  COLUMNS evidence_id,structure_id,evidence_type,event_timestamp,event_date,value_json
+ TABLE dsm_outbox  COLUMNS structure_id,content_hash,document_json,sync_status,created_at
+ TABLE dsm_runs  COLUMNS run_id,started_at,completed_at,source_sha256,bars_read,listings_read,structures_total,changed_documents,status,report_json
+ TABLE dsm_structures  COLUMNS structure_id,instrument_id,listing_id,ticker,market,currency,instrument_name,isin,structure_type,subtype,origin_timestamp,origin_date,available_from,price_low,price_high,direction,current_status,document_json,content_hash,method_version
+
+[DB] /data/data/com.termux/files/home/DSM_WORK/DEF1d_READONLY.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/RANK_WORK/RANK.sqlite · 397312 bytes
+ TABLE RANK_CANDIDATES  COLUMNS opportunity_id,listing_id,ticker,direction,strategy,status,horizon,first_detected,last_updated,initial_price,latest_price,invalidation_price,target_price,score,anticipation_score,technical_score,participation_score,risk_score,reliability_score,signal_strength,confidence_level,timing_status,rationale,anticipators_json,confirmations_json,missing_json,volume_json,momentum_json,volatility_json,source_data_version
+ TABLE RANK_EVENTS  COLUMNS event_id,opportunity_id,event_time,event_type,direction,price,description,evidence_json
+ TABLE RANK_HISTORY  COLUMNS history_id,opportunity_id,evaluated_at,status,price,score,anticipation_score,technical_score,participation_score,risk_score,reliability_score,invalidation_price,target_price,rationale,evaluation_json,source_data_version
+ TABLE RANK_SNAPSHOTS  COLUMNS snapshot_id,created_at,query_name,query_json,result_json,result_count,source_data_version
+ TABLE RANK_eligibility  COLUMNS listing_id,instrument_id,ticker,exchange,instrument_name,isin,currency,asset_type,eligibility_status,eligibility_reason,source_db,source_table,source_key,first_seen,last_seen,source_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/RANK_WORK/DEF1d_source.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/RANK_WORK/archives/RANK_20261228T114332Z.sqlite · 90112 bytes
+ TABLE rank_candidates  COLUMNS candidate_id,listing_id,ticker,exchange,direction,strategy,current_status,created_at,updated_at,active
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,candidate_id,evaluated_at,horizon,engine_version,daily_asof,provider_asof,m5_asof,source_run_id,anticipatory_score,convergence_score,risk_score,reliability_score,features_json,explanation_json
+ TABLE rank_events  COLUMNS event_id,candidate_id,event_at,event_type,previous_status,new_status,details_json
+ TABLE rank_meta  COLUMNS key,value
+ TABLE rank_snapshots  COLUMNS snapshot_id,created_at,query_name,direction,strategy,horizon,filters_json,results_json,engine_version
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,daily_source,m5_source,provider_name,provider_asof,source_metadata_json,result
+ TABLE sqlite_sequence  COLUMNS name,seq
+[DATAFILE] /data/data/com.termux/files/home/NVIDIA_M5_VIDEO_20261222T011613Z/NVDA_M5_OHLCV_EMA.csv · 102596 bytes
+[DATAFILE] /data/data/com.termux/files/home/SIMULAZIONARIO_MARKET_ENGINE/video_input/NVDA_M5_OHLCV.csv · 58737 bytes
+
+[DB] /data/data/com.termux/files/home/DAILYFIBO_WORK/DEF1d_READONLY.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/M1WEEK_SCHEMA_AUDIT/M1WEEK.sqlite · 376254464 bytes
+ TABLE M1WEEK_BARS_V2  COLUMNS listing_id,ticker,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE M1WEEK_CHECKPOINTS_V2  COLUMNS listing_id,ticker,window_start,window_end,status,bars_received,bars_inserted,error,updated_utc
+ TABLE M1WEEK_RUNS_V2  COLUMNS run_id,started_utc,finished_utc,status,bars_inserted,errors
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE MSCYF_M1_METADATA  COLUMNS key,value
+ TABLE MSCYF_M1_RESOLUTION  COLUMNS run_id,listing_id,instrument_id,ticker,market,currency,status,rows_received,rows_inserted,first_timestamp,last_timestamp,detail,updated_utc
+ TABLE MSCYF_M1_RUNS  COLUMNS run_id,started_at_utc,completed_at_utc,source_sha256,listing_total,excluded_total,eligible_total,fetched_total,failed_total,inserted_total,database_sha256,publication_status
+ TABLE MSCYF_M1_STAGING_BARS  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,volume,source_symbol,identity_status,run_id
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+[DATAFILE] /data/data/com.termux/files/home/PROVIDER_RICH_PROBE_20261224T023616Z/ISP_MI/get_earnings_history.csv · 207 bytes
+[DATAFILE] /data/data/com.termux/files/home/PROVIDER_RICH_PROBE_20261224T023616Z/ISP_MI/earnings_history.csv · 207 bytes
+[DATAFILE] /data/data/com.termux/files/home/PROVIDER_RICH_PROBE_20261224T023616Z/ISP_MI/history_max_1d.csv · 1102298 bytes
+[DATAFILE] /data/data/com.termux/files/home/PROVIDER_RICH_PROBE_20261224T023616Z/FRGT/get_earnings_history.csv · 3 bytes
+[DATAFILE] /data/data/com.termux/files/home/PROVIDER_RICH_PROBE_20261224T023616Z/FRGT/earnings_history.csv · 3 bytes
+[DATAFILE] /data/data/com.termux/files/home/PROVIDER_RICH_PROBE_20261224T023616Z/FRGT/history_max_1d.csv · 241150 bytes
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE/source_cache/render_archive.sqlite · 15392768 bytes
+ TABLE sim_bars_m15  COLUMNS symbol,timestamp,open,high,low,close,volume
+ TABLE sim_bars_m5  COLUMNS symbol,timestamp,open,high,low,close,volume
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE/source_cache/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/RENDERLIVE_TEMPLATE_AUDIT/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/ALIMENTA_INTRADAY_MEGA/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/indicator_intelligence_matrix.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/remote_upload_verify.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/remote_final_verify.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/feed/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/feed/render_archive.sqlite · 15392768 bytes
+ TABLE sim_bars_m15  COLUMNS symbol,timestamp,open,high,low,close,volume
+ TABLE sim_bars_m5  COLUMNS symbol,timestamp,open,high,low,close,volume
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/feed/indicator_intelligence_matrix.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/feed/roundtrip.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/work/feed/final_verify.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/backups/indicator_intelligence_before_resume_20261228T121847Z.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/backups/indicator_intelligence_before_resume_20261228T122023Z.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/backups/before_feed_20261228T122741Z.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/backups/before_feed_20261228T124423Z.sqlite · 851968 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/backups/matrix_previous_20261228_135817.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/backups/indicator_intelligence_matrix_20261228T131325Z.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/source_audit/indicator_intelligence_matrix.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/rank_recovery/recovered/archives/RANK_20261228T113113Z.sqlite · 397312 bytes
+ TABLE RANK_CANDIDATES  COLUMNS opportunity_id,listing_id,ticker,direction,strategy,status,horizon,first_detected,last_updated,initial_price,latest_price,invalidation_price,target_price,score,anticipation_score,technical_score,participation_score,risk_score,reliability_score,signal_strength,confidence_level,timing_status,rationale,anticipators_json,confirmations_json,missing_json,volume_json,momentum_json,volatility_json,source_data_version
+ TABLE RANK_EVENTS  COLUMNS event_id,opportunity_id,event_time,event_type,direction,price,description,evidence_json
+ TABLE RANK_HISTORY  COLUMNS history_id,opportunity_id,evaluated_at,status,price,score,anticipation_score,technical_score,participation_score,risk_score,reliability_score,invalidation_price,target_price,rationale,evaluation_json,source_data_version
+ TABLE RANK_SNAPSHOTS  COLUMNS snapshot_id,created_at,query_name,query_json,result_json,result_count,source_data_version
+ TABLE RANK_eligibility  COLUMNS listing_id,instrument_id,ticker,exchange,instrument_name,isin,currency,asset_type,eligibility_status,eligibility_reason,source_db,source_table,source_key,first_seen,last_seen,source_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/rank_recovery/recovered/archives/RANK_20261228T114332Z.sqlite · 90112 bytes
+ TABLE rank_candidates  COLUMNS candidate_id,listing_id,ticker,exchange,direction,strategy,current_status,created_at,updated_at,active
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,candidate_id,evaluated_at,horizon,engine_version,daily_asof,provider_asof,m5_asof,source_run_id,anticipatory_score,convergence_score,risk_score,reliability_score,features_json,explanation_json
+ TABLE rank_events  COLUMNS event_id,candidate_id,event_at,event_type,previous_status,new_status,details_json
+ TABLE rank_meta  COLUMNS key,value
+ TABLE rank_snapshots  COLUMNS snapshot_id,created_at,query_name,direction,strategy,horizon,filters_json,results_json,engine_version
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,daily_source,m5_source,provider_name,provider_asof,source_metadata_json,result
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/rank_recovery/recovered/INDICATOR_INTELLIGENCE/backups/indicator_intelligence_before_20261228T124423Z.sqlite · 155648 bytes
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/rank_cascade/staging/matrix.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/rank_cascade/staging/m5.sqlite · 15392768 bytes
+ TABLE sim_bars_m15  COLUMNS symbol,timestamp,open,high,low,close,volume
+ TABLE sim_bars_m5  COLUMNS symbol,timestamp,open,high,low,close,volume
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/rank_cascade/backups/matrix_20261228T132135Z.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/create_rank_tables/indicator_intelligence_matrix_candidate.sqlite · 1753088 bytes
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/create_rank_tables/indicator_intelligence_matrix.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/create_rank_tables/remote_before_commit.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/create_rank_tables/remote_after_commit.sqlite · 1753088 bytes
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/create_rank_tables/backups/indicator_intelligence_matrix_before_20261228T132659Z.sqlite · 1679360 bytes
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/renderlive_discovery/indicator_intelligence_matrix.sqlite · 1753088 bytes
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/renderlive_discovery/remote_backup_check.sqlite · 1753088 bytes
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/renderlive_discovery/matrix_race_check.sqlite · 1753088 bytes
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/SIMULAZIONARIO_INDICATOR_INTELLIGENCE/renderlive_discovery/backups/matrix_before_discovery_20261228T133019Z.sqlite · 1753088 bytes
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+[DATAFILE] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/data/equity_price_history.jsonl · 17260005 bytes
+[DATAFILE] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/data/equity_price_history_us.jsonl · 577899 bytes
+[DATAFILE] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/data/equity_price_history_us_recent.jsonl · 577899 bytes
+[DATAFILE] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/data/market_observations.jsonl · 714 bytes
+[DATAFILE] /data/data/com.termux/files/home/PR86_DISCOVERY_PROVIDER_PROBE_20261224T021533Z/FRGT_history_2y_raw_actions.csv · 63408 bytes
+[DATAFILE] /data/data/com.termux/files/home/PR86_DISCOVERY_PROVIDER_PROBE_20261224T021533Z/FRGT_history_events.csv · 201 bytes
+[DATAFILE] /data/data/com.termux/files/home/PR86_DISCOVERY_PROVIDER_PROBE_20261224T021533Z/FRGT_earnings_history.csv · 3 bytes
+[DATAFILE] /data/data/com.termux/files/home/PR86_DISCOVERY_PROVIDER_PROBE_20261224T021533Z/ISP.MI_history_events.csv · 170 bytes
+
+[DB] /data/data/com.termux/files/home/RENDER_ARCHIVE_V1_BOOTSTRAP/render_archive.sqlite · 81920 bytes
+ TABLE archive_manifest  COLUMNS manifest_id,created_utc,schema_version,artifact_type,artifact_path,sha256,byte_size,metadata_json
+ TABLE bars_m15  COLUMNS instrument_id,ticker,timestamp,open,high,low,close,volume,source,run_id,row_sha256
+ TABLE bars_m5  COLUMNS instrument_id,ticker,timestamp,open,high,low,close,volume,source,run_id,row_sha256
+ TABLE data_anomalies  COLUMNS anomaly_id,detected_utc,instrument_id,ticker,timeframe,timestamp,anomaly_type,stored_sha256,incoming_sha256,details_json
+ TABLE ingestion_runs  COLUMNS run_id,started_utc,completed_utc,status,symbols_requested,bars_received,bars_inserted,bars_unchanged,conflicts,source,details_json
+ TABLE instruments  COLUMNS instrument_id,ticker,exchange,currency,display_name,provider,created_utc
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/PR87_DAILY_INCREMENTAL_OUT/DEF1d_DISCOVERY_20261227T101402Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/PR87_DAILY_INCREMENTAL_OUT/DEF1d_DISCOVERY_STAGING_20261227T101719Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DAILY_STAGING_ANOMALIES  COLUMNS anomaly_id,run_id,listing_id,ticker,timestamp,anomaly_type,stored_values,provider_values,created_utc
+ TABLE MSCYF_DAILY_STAGING_BARS  COLUMNS listing_id,ticker,timeframe,timestamp,open,high,low,close,adj_close,volume,provider,identity_status,run_id,inserted_utc
+ TABLE MSCYF_DAILY_STAGING_RUNS  COLUMNS run_id,provider,started_utc,finished_utc,eligible_listings,processed_listings,inserted_bars,error_count,anomaly_count,status
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/PR87_DAILY_INCREMENTAL_OUT/DEF1d_DAILY_FINAL_20261227T110040Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/PR87_DAILY_INCREMENTAL_OUT/DEF1d_CASCADE_20261227T110444Z.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/II_ENGINE_SCHEMA_WORK/indicator_intelligence_matrix.sqlite · 1810432 bytes
+ TABLE II_ENGINE_RUNS  COLUMNS run_id,started_at,finished_at,status,description
+ TABLE II_EVENT_OUTCOMES  COLUMNS event_id,horizon_bars,return_pct,mfe_pct,mae_pct,observation_count
+ TABLE II_METRIC_CATALOG  COLUMNS metric_key,metric_name,family,parameters_json,definition_status,validation_status
+ TABLE II_METRIC_VALUES  COLUMNS symbol,timeframe,bar_time,metric_key,metric_value,source_key,run_id
+ TABLE II_PUBLICATION_LOG  COLUMNS publication_id,run_id,target_table,rows_written,publication_status,published_at
+ TABLE II_SIGNAL_EVENTS  COLUMNS event_id,symbol,timeframe,event_time,family,configuration_json,direction,run_id
+ TABLE II_SOURCE_CATALOG  COLUMNS source_key,source_path,table_name,columns_json,mapping_json,ohlcv_candidate,discovered_at
+ TABLE II_UNIVERSE  COLUMNS symbol,timeframe,source_key,source_table,identity_status
+ TABLE II_VALIDATION_RESULTS  COLUMNS validation_id,run_id,scope,test_name,status,details_json
+ TABLE RANKGEN  COLUMNS rank_row_id,run_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,instrument_count,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANKIND  COLUMNS rank_row_id,run_id,ticker,listing_id,instrument_id,rank_position,candidate_id,module_id,strategy_name,timeframe,direction,parameters_json,episode_count,win_rate,mean_return,median_return,mean_mfe,mean_mae,false_signal_rate,out_of_sample_count,out_of_sample_mean_return,confidence_low,confidence_high,anticipation_score,convergence_score,risk_score,reliability_score,composite_score,score_formula_version,evidence_json,status
+ TABLE RANK_RUNS  COLUMNS run_id,run_type,engine_version,formula_set_version,universe_version,sample_start_utc,sample_end_utc,data_cutoff_utc,source_manifest_sha256,validation_report_sha256,instrument_count,candidate_count,event_count,status,created_at_utc,completed_at_utc,notes
+ TABLE RANK_SOURCE_MANIFEST  COLUMNS source_id,run_id,archive_name,source_uri,source_table,timeframe,sha256,row_count,instrument_count,first_timestamp,last_timestamp,acquisition_type,verification_status,details_json
+ TABLE RANK_VALIDATION  COLUMNS validation_id,run_id,scope,check_code,check_name,status,observed_value,expected_value,details,checked_at_utc
+ TABLE evidence_listing_series  COLUMNS source_key,listing_id,ticker,market,currency,timeframe,timeframe_class,first_timestamp,last_timestamp,bar_count,distinct_timestamps,null_ohlcv,invalid_ohlc,latest_open,latest_high,latest_low,latest_close,latest_adj_close,latest_volume,source_sha256,captured_at,status,source_symbol,listing_ref,mapping_status,zero_volume_rows
+ TABLE evidence_quality_checks  COLUMNS source_key,listing_id,timeframe,check_key,check_value,checked_at
+ TABLE evidence_source_runs  COLUMNS run_id,source_key,source_sha256,started_at,completed_at,status,listing_series,bar_count,details
+ TABLE matrix_meta  COLUMNS key,value,updated_at
+ TABLE rank_eligibility  COLUMNS listing_id,ticker,exchange,currency,eligible,eligibility_reason,source,checked_at
+ TABLE rank_evaluations  COLUMNS evaluation_id,result_id,evaluation_timestamp,horizon,reference_price,mfe,mae,outcome,evaluation_metadata_json
+ TABLE rank_events  COLUMNS event_id,source_run_id,listing_id,strategy_key,direction,event_type,event_timestamp,evidence_json
+ TABLE rank_feature_snapshots  COLUMNS feature_snapshot_id,source_run_id,listing_id,timeframe,bar_timestamp,analysis_asof,calculated_at,feature_schema_version,data_quality,snapshot_hash
+ TABLE rank_feature_values  COLUMNS feature_value_id,feature_snapshot_id,metric_id,value_num,value_text,value_json,observation_status,window_start,window_end,source_timestamp,evidence_json
+ TABLE rank_indicator_readings  COLUMNS reading_id,source_run_id,listing_id,module_id,direction,status,timeframe,evidence_json,missing_inputs_json,data_quality,calculated_at
+ TABLE rank_metric_definitions  COLUMNS metric_id,metric_key,metric_family,description,calculation_method,parameters_json,output_type,unit,timeframe_policy,formula_version,status,created_at
+ TABLE rank_metric_dependencies  COLUMNS metric_key,dependency_metric_key,dependency_role,required,timeframe_relation
+ TABLE rank_module_registry  COLUMNS module_id,module_name,module_type,author,reference_url,description,implementation_status,version,active
+ TABLE rank_results  COLUMNS result_id,source_run_id,listing_id,direction,strategy_key,strategy_version,status,anticipation_score,convergence_score,risk_score,reliability_score,feature_refs_json,evidence_json,invalidation_json,detected_at,valid_until
+ TABLE rank_snapshots  COLUMNS snapshot_id,source_run_id,created_at,direction,ranking_json,snapshot_hash
+ TABLE rank_source_registry  COLUMNS source_id,source_name,source_type,source_uri,timeframe,read_only,schema_version,last_verified_at,source_status,metadata_json
+ TABLE rank_source_runs  COLUMNS source_run_id,started_at,completed_at,analysis_asof,engine_version,matrix_version,result,source_metadata_json
+ TABLE sqlite_sequence  COLUMNS name,seq
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE_WORK/II_RANK_ENGINE_STAGING.sqlite · 40960 bytes
+ TABLE feature_snapshots  COLUMNS run_id,source_key,listing_id,ticker,timeframe,bar_timestamp,features_json,feature_hash
+ TABLE readings  COLUMNS run_id,source_key,listing_id,ticker,timeframe,module_key,module_type,direction,status,anticipation_score,technical_quality,participation_score,risk_score,reliability_score,evidence_json
+ TABLE runs  COLUMNS run_id,started_at,completed_at,engine_version,formula_version,status,source_manifest_json,details_json
+ TABLE series  COLUMNS run_id,source_key,listing_id,ticker,timeframe,first_timestamp,last_timestamp,bar_count,quality_status
+ TABLE validations  COLUMNS run_id,scope,check_name,status,details_json
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE_WORK/II_RANK_ENGINE_STAGING_V5.sqlite · 7499776 bytes
+ TABLE feature_snapshots  COLUMNS run_id,source_key,ticker,timeframe,bar_timestamp,features_json
+ TABLE readings  COLUMNS run_id,source_key,listing_id,ticker,timeframe,module_key,module_type,direction,status,anticipation_score,technical_quality,participation_score,risk_score,reliability_score,evidence_json
+ TABLE runs  COLUMNS run_id,started_at,completed_at,engine_version,formula_version,status,source_manifest_json,details_json
+ TABLE series  COLUMNS run_id,source_key,ticker,timeframe,first_timestamp,last_timestamp,bar_count,source_sha256
+ TABLE validations  COLUMNS run_id,scope,check_name,status,details_json
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE_WORK/source_cache/DAILY_RENDERLIVE.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE_WORK/source_cache/M5_RENDERLIVE.sqlite · 15392768 bytes
+ TABLE sim_bars_m15  COLUMNS symbol,timestamp,open,high,low,close,volume
+ TABLE sim_bars_m5  COLUMNS symbol,timestamp,open,high,low,close,volume
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE_WORK/source_cache/DEF1d.sqlite · 235732992 bytes
+ TABLE MSCYF_DAILY_EXCLUSION_AUDIT  COLUMNS listing_id,ticker,reason,removed_bars,timestamp_utc
+ TABLE MSCYF_DEF1D_EXCLUSIONS  COLUMNS listing_id,ticker,exclusion_class,reason,daily_bars_removed,source_report,consolidated_at_utc
+ TABLE bars  COLUMNS listing_id,timeframe,timestamp,open,high,low,close,adj_close,volume
+ TABLE instruments  COLUMNS id,category,name,isin,source_ticker,source_names,source_evidence,source_status
+ TABLE jobs  COLUMNS listing_id,timeframe,status,rows,error,updated
+ TABLE listings  COLUMNS id,instrument_id,ticker,market,currency,quote_type,listing_kind,origin,mapping_status,provider_status,approved,evidence,last_check
+
+[DB] /data/data/com.termux/files/home/II_RANK_ENGINE_WORK/source_cache/render_archive.sqlite · 15392768 bytes
+ TABLE sim_bars_m15  COLUMNS symbol,timestamp,open,high,low,close,volume
+ TABLE sim_bars_m5  COLUMNS symbol,timestamp,open,high,low,close,volume
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/candlestick_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/context_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/crypto_shadow/monitor.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/directional_screener.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/equity_history_provider.py: load_5m
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/fake_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/fractal_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/gap_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/indicator_scanners.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/m15_identity_coverage.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/m15_identity_import.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/m15_market_fabric_register.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/m15_remote_manifest_materializer.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/m15_remote_readback.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/m15_scanner_persist.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/market_fabric_v2/storage_schema.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/mscyf_scanner_data.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/online_symbol_interrogator.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/technical_analysis.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/telegram_bot.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_candlestick_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_equity_history_provider.py: equity_history_provider, load_5m
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_gap_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_identity_coverage.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_identity_import.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_manifest_import.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_market_fabric_bootstrap.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_remote_manifest_materializer.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_remote_readback.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_m15_scanner_persist.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_market_data_hub.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_market_fabric_storage_schema.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_mscyf_scanner_data.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_online_symbol_interrogator.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tests/test_technical_analysis.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/tools/frattab_monitor/termux_agent.py: sqlite3.connect
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/top_scanner.py: market_data_hub
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/trend_scanner.py: market_data_hub, equity_history_provider
+[PROVIDER_REF] /data/data/com.termux/files/home/SIMULazionarioSMARTbot_TEST_PR84/volume_profile_vwap.py: market_data_hub

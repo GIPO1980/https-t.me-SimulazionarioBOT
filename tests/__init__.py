@@ -1,0 +1,1 @@
+"""SIMULazionario automated tests."""

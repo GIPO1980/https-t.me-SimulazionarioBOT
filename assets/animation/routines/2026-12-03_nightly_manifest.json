@@ -1,0 +1,42 @@
+{
+  "run_date": "2026-12-03",
+  "branch": "main",
+  "mode": "audit_and_independent_preparation",
+  "paid_resources_used": false,
+  "originals_overwritten": false,
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "outputs": {
+    "frames_png": {"generated": false, "verified": false},
+    "contact_sheet": {"generated": false, "verified": false},
+    "mp4_640x360": {"generated": false, "verified": false}
+  },
+  "blocked_prerequisites": [
+    "ERMAO_ZERO_TITULI_V03_CUT.wav not available as readable file in this run",
+    "approved Fernan master with bald crown not archived"
+  ],
+  "consulted_paths": [
+    "assets/animation/sync_engine.py",
+    "assets/animation/engine.py",
+    "assets/animation/mouth_engine.py",
+    "assets/animation/providers/lipsync_bridge.py",
+    "assets/animation/EVOLUTION_TEMPLATE_WORKFLOW.md",
+    "assets/animation/COMBO_PRODUCTION_BOARD.md",
+    "assets/animation/SYNC_ENGINE_STATUS.md",
+    "assets/animation/CHARACTER_STYLE_HARMONIZATION.md",
+    "media/videos/characters/CHARACTER_BIBLE.md"
+  ],
+  "open_source_candidates": [
+    {
+      "name": "Rhubarb Lip Sync",
+      "source": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "license": "verify in checkout before import",
+      "compatibility": "CLI mouth cues -> providers/lipsync_bridge.py"
+    },
+    {
+      "name": "OpenFaceFX",
+      "source": "https://github.com/OpenFaceFX/OpenFaceFX",
+      "license": "MIT",
+      "compatibility": "numpy-only viseme curves -> shared Sync retargeting"
+    }
+  ]
+}

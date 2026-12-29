@@ -1,0 +1,88 @@
+{
+  "schema": "simulazionario.animation.nightly_manifest",
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "branch": "main",
+  "initial_head": "7619cb5b6d7dc753bfb392437af17e21d5e82b6d",
+  "report_path": "assets/animation/routines/2026-12-19_nightly_report.md",
+  "report_commit": "c527ef124f4841fd65f870c885db9fae49f804c5",
+  "free_only": true,
+  "paid_services_used": false,
+  "audited_sources": {
+    "sync_engine": "a8c955cdd6e2d7e70551228366aaf75a4b37dea2",
+    "engine": "1909b47ea1059583ff0e3a2b98c182475bae37ed",
+    "mouth_engine": "482592ac4a17a064ebc52b075bc7829291d0d5f6",
+    "lipsync_bridge_before": "5003a22a43c6f8ce7b603446f9d028c659c323be",
+    "tests_lipsync_before": "94868a62f5c5f7afba01ae4eac7ac2c2e7e4faeb",
+    "character_bible": "media/videos/characters/CHARACTER_BIBLE.md",
+    "ermao_character": "assets/characters/ERMAO_VONTRY/README.md",
+    "fernan_character": "assets/characters/FERNAN_DALIO/README.md"
+  },
+  "changes": [
+    {
+      "path": "assets/animation/providers/lipsync_bridge.py",
+      "commit": "5b4843e7b151f520a03c0d2067a2a56336949d40",
+      "blob": "efcb3e399b5b3cd4c6def1f4f5b11d754ac2b04b",
+      "change": "reject end <= start and cue overlap with prior interval"
+    },
+    {
+      "path": "tests/test_animation_lipsync_bridge.py",
+      "commit": "903365e1d3460e13ffc687310f3a778ec9a964d1",
+      "blob": "8daf7001ff0d7733d861d6b93697179f8430c410",
+      "tests_added": [
+        "monotonic overlapping cues",
+        "zero-length cue"
+      ]
+    }
+  ],
+  "tests": {
+    "suite_executed": false,
+    "workflow": "animation-tests.yml",
+    "workflow_state": "active",
+    "dispatch_available": false,
+    "passed": null
+  },
+  "assets": {
+    "ermao_cut_wav": {
+      "path": "ERMAO_ZERO_TITULI_V03_CUT.wav",
+      "bytes": 80204,
+      "format": "PCM",
+      "channels": 1,
+      "sample_rate_hz": 24000,
+      "bits_per_sample": 16,
+      "duration_seconds": 1.67,
+      "ffprobe": false,
+      "listening": false,
+      "pronunciation_count_verified": false
+    },
+    "archive": {
+      "path": "CASTsteamPunk_INTEGRATO.zip",
+      "bytes": 8224511,
+      "extraction": false,
+      "crc_content_verified": false,
+      "pixel_review": false
+    },
+    "fernan_master": {
+      "status": "OPEN_BLOCKING",
+      "rayDalio_jpeg": "PROVISIONAL_NOT_APPROVED_MASTER"
+    }
+  },
+  "outputs": {
+    "png_frames": 0,
+    "contact_sheets": 0,
+    "mp4": 0,
+    "gif": 0,
+    "ffprobe_reports": 0,
+    "visual_audio_qa": false,
+    "sync_verified": false
+  },
+  "metrics": {
+    "cpu_time": null,
+    "gpu_time": null,
+    "peak_ram": null,
+    "render_time": null,
+    "assembly_time": null
+  },
+  "sync_status": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+  "final_head": "903365e1d3460e13ffc687310f3a778ec9a964d1"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "simulazionario.sequence_sheet",
+  "version": 1,
+  "created_at": "2026-12-12T02:45:42+01:00",
+  "branch": "main",
+  "character": "ERMAO_VONTRY",
+  "status": "BOZZA_SPEC_ONLY",
+  "approved_master_required": true,
+  "master_reference": {
+    "required_path": "assets/characters/ERMAO_VONTRY/Screenshot_2026-11-28-05-53-09-79_40deb401b9ffe8e1df2f1cc5ba480b12.jpg",
+    "repository_present": true,
+    "approval_verified": false
+  },
+  "audio_gate": {
+    "required_path": "assets/characters/ERMAO_VONTRY/ERMAO_ZERO_TITULI_V03_CUT.wav",
+    "repository_path_found_in_directory_listing": false,
+    "ffprobe_run": false,
+    "duration_verified": false,
+    "pronunciation_count_verified": false,
+    "codec_verified": false,
+    "sample_rate_verified": false,
+    "do_not_force_duration": true
+  },
+  "output_contract": {
+    "canvas": "640x360",
+    "fps": 24,
+    "video_codec": "H.264",
+    "audio_codec": "AAC",
+    "export_order": [
+      "numbered_png_frames",
+      "contact_sheet",
+      "mp4_360p",
+      "ffprobe_report",
+      "visual_audio_qa",
+      "manifest"
+    ]
+  },
+  "sync_contract": {
+    "timeline_source": "Sync shared engine",
+    "mouth_source": "Rhubarb/OpenFaceFX external cues when runtime is available",
+    "status_before_render": "TIMECODED_PENDING_VISUAL_AUDIO_QA",
+    "sync_verified_allowed": false
+  },
+  "stages": [
+    {"id":"01_start","range":"0.00-0.18","pose":"neutral frontal, shoulders square","eyes":"open","blink":false,"mouth":"REST","camera":"locked"},
+    {"id":"02_build","range":"0.18-0.55","pose":"slight forward emphasis, chest engaged","eyes":"focused","blink":false,"mouth":"cue-driven","camera":"micro_push_in <= 1.5%"},
+    {"id":"03_peak","range":"0.55-0.92","pose":"assertive peak, chin slightly raised","eyes":"focused","blink":false,"mouth":"cue-driven","camera":"locked"},
+    {"id":"04_release","range":"0.92-end","pose":"return to neutral without identity drift","eyes":"soft blink permitted after final stressed syllable","blink":true,"mouth":"REST","camera":"micro_pull_out <= 1.5%"}
+  ],
+  "continuity_constraints": [
+    "muscular athletic body",
+    "blue costume",
+    "same face anchors across all frames",
+    "same palette and background",
+    "no photorealistic reinterpretation",
+    "no new accessory or costume change",
+    "no master overwrite"
+  ],
+  "human_approval_required": [
+    "visual master identity",
+    "mouth cue quality",
+    "Portuguese-accent delivery alignment",
+    "final contact sheet",
+    "final mp4"
+  ]
+}
