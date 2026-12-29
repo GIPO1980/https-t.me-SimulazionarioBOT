@@ -77,7 +77,6 @@ class YahooFinanceClient:
             try:
                 fallback=ticker.history(period="3mo",**request_options)
                 f=validate_frame(fallback,symbol)
-                source="period_3mo_fallback"
                 log.warning("YAHOO_M15_FALLBACK symbol=%s primary_error=%s",symbol,type(primary_error).__name__)
             except Exception as fallback_error:
                 raise RuntimeError(
@@ -166,7 +165,7 @@ class StateStore:
         with sqlite3.connect(self.path) as db: db.execute("UPDATE outbox SET status='SENT',sent=? WHERE key=?",(datetime.now(timezone.utc).isoformat(),key))
 
 def telegram_message(results,scan_time):
-    lines=["📡 *MARKET SCANNER · M15*","Provider: Yahoo Finance / yfinance",f"Scansione UTC: {scan_time}","Voto direzionale: maggioranza 2/3 tra EMA 2/4, 3/6, 4/8 · 30 sedute precedenti",""]
+    lines=["📡 *MARKET SCANNER · M15*","Provider: Yahoo Finance / yfinance",f"Scansione UTC: {scan_time}","Voto direzionale: maggioranza 2/3 tra EMA 2/4, 3/6, 4/8 · 31 giorni di calendario precedenti",""]
     selected=[r for r in results if r["direction"]!="NEUTRAL" or r["status"]=="CONFLICT"]
     for r in selected:
         p=r["votes"]["pairs"]; b=r["breakout"]
