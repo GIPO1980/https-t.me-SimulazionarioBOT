@@ -281,3 +281,62 @@ Dopo aver determinato la configurazione n, selezionare esclusivamente la posa or
 - Non introdurre punteggi, soglie percentuali o gerarchie numeriche arbitrarie non definite.
 
 STATO: classificazione e mapping segno/configurazione/posa fissati come specifica documentale nel branch BUSINESS. Non certifica ancora l'implementazione nel modulo locale né la resa PDF: servono test e verifica visiva separati.
+
+
+11. AUDIT PUNTI DI INNESTO FERNAN — 30 DICEMBRE 2026
+Fonte dell'audit: estratti sorgente e SHA-256 forniti dall'utente nella conversazione. Questo audit registra punti di innesto candidati; non certifica ancora un'integrazione eseguita.
+
+11.1 FILE E IDENTITÀ DELLE SORGENTI ESAMINATE
+- rdx_strategy_pro.py — SHA-256 01d36ee233671384dc94befa1a5be3d39abcc1db036a71003098e5869dc06b59; dimensione 87.406 byte.
+- business_pose_scoring.py — SHA-256 8963e0ba7d77104c4c7edc90de6b275d782a6a23795eb3853cff487934c4dce8; dimensione 7.414 byte.
+- business_fernand_oroscopo.py — SHA-256 30af4f770a297ccff39d8dcc0925f891413bfc36ed3b0556735a641731a0f08d; dimensione 8.599 byte.
+Gli hash identificano esclusivamente le copie esaminate nell'audit; prima di una patch occorre verificare che coincidano con i file effettivi del progetto.
+
+11.2 ARCHITETTURA LOGICA PROPOSTA
+A. RDX Strategy Pro resta l'unica fonte delle evidenze tecniche M15 e non deve acquisire nuovi dati per Fernan.
+B. Un adattatore dedicato traduce il risultato RDX e la struttura M15 in evidenze esplicite per il classificatore Fernan.
+C. business_pose_scoring.py può essere utilizzato solo dopo aver verificato compatibilità di INDICATORS, WEIGHTS, CONTEXTUAL e temporal_signal con la specifica canonica dei 24 segnali e con il decadimento temporale 0,96^n del punto 9.
+D. business_fernand_oroscopo.py gestisce il mapping zodiacale e le pose originali secondo la tabella canonica del punto 10.2: numero posa = 13 - numero configurazione.
+E. Il testo umoristico resta separato dalla classificazione quantitativa e non può cambiare il segno, lo stato o la motivazione tecnica.
+
+11.3 PUNTI DI INNESTO CANDIDATI IN rdx_strategy_pro.py
+1. Subito dopo result = analyze_rdx(symbol, frame, label), circa riga 436 dell'estratto: punto per raccogliere gli indicatori già calcolati. Non duplicare analisi o acquisizione.
+2. Subito dopo result["structure_m15"] = analyze_m15_patterns(...): punto per aggiungere pattern, pivot e livelli strutturali già derivati dal dataframe M15.
+3. Prima della costruzione della sintesi conclusiva, circa righe 1811-1900: punto per preparare i dati narrativi di Fernan senza riscrivere o alterare la sintesi tecnica RDX.
+4. Dopo le 15 pagine originali e prima di pdf.save(): punto candidato per aggiungere due pagine supplementari indipendenti, portando la prova PDF a 17 pagine. Le pagine originali non devono essere modificate.
+Questi sono punti candidati ricavati dagli estratti, non coordinate di patch definitive: i numeri di riga possono cambiare.
+
+11.4 VINCOLI DI CLASSIFICAZIONE E COMPATIBILITÀ CON LA SPECIFICA CANONICA
+- La specifica vincolante resta quella dei punti 9 e 10: 24 segnali, decadimento 0,96^n, regole anti-doppio-conteggio e stati CONFERMATA / IN FORMAZIONE-IN ATTESA / NEUTRA / INVALIDATA.
+- L'API score_pose() mostrata nell'estratto normalizza evidenze in un punteggio 0-100 e usa WEIGHTS/INDICATORS; rank_poses() ordina le pose per score. Questa API, da sola, NON dimostra la conformità alla specifica canonica.
+- Prima di usare score_pose()/rank_poses() nel flusso BUSINESS, ispezionare tutte le definizioni e i pesi effettivi. Non introdurre pesi, soglie, percentuali o gerarchie arbitrarie. Se l'API non rispetta il modello 24 segnali e 0,96^n, adattarla o non utilizzarla per la classificazione ufficiale.
+- Il punteggio non è una probabilità di successo e non può sostituire i requisiti strutturali specifici delle 12 configurazioni.
+- Evidenza assente = non disponibile, mai automaticamente negativa.
+- Separare evidenze direzionali da contestuali; volumi, OBV, VWAP e ATR non devono assegnare autonomamente la direzione. ATR misura volatilità, non verso.
+- Un segnale in formazione o in attesa non equivale ad Acquario. Se la classificazione è insufficiente o conflittuale, riportare CLASSIFICAZIONE NON DETERMINABILE.
+- Non confondere il segno del giorno restituito da get_daily_sign() con la configurazione tecnicamente prevalente. get_pose_number() deve rispettare il mapping canonico del punto 10.
+
+11.5 STRUTTURA DELLE DUE PAGINE SUPPLEMENTARI
+- Pagina supplementare 1: introduzione e presentazione delle 12 configurazioni zodiacali approvate.
+- Pagina supplementare 2: classificazione risultante, stato, posa originale corrispondente, motivazione tecnica e battuta coerente di Fernan.
+- Se la classificazione non è determinabile, usare posa/testo neutri solo se previsti dal progetto; non assegnare arbitrariamente una posa direzionale.
+- Le 12 pose originali devono essere riutilizzate senza sostituzioni generiche o nuove illustrazioni.
+- Le 15 pagine originarie restano intatte; la prova completa deve essere di 17 pagine e sottoposta a verifica visiva prima di qualsiasi sostituzione.
+
+11.6 NOTA SULLA STRUTTURA PDF
+Nell'estratto build_rdx_artifacts() compare una definizione originale estesa e, successivamente, un wrapper che richiama _rdx_build_rdx_artifacts_original(). Non modificare il wrapper per inserire pagine o contenuti. La patch dovrà essere collocata nella funzione originale effettivamente assegnata al simbolo _rdx_build_rdx_artifacts_original, dopo aver verificato l'intero file e il flusso di paginazione.
+La funzione add_story_page() può generare pagine di continuazione; pertanto il numero di pagina finale va determinato dal contatore restituito e verificato sul PDF, non assunto fisso.
+La funzione page_header() richiede l'asset assets/SIMULAZIONARIO_LOGO_SMART.png: verificare la presenza dell'asset e preservare la resa grafica già approvata.
+
+11.7 BLOCCO PRIMA DEL CODICE DEFINITIVO
+Gli estratti ricevuti non contengono l'intero corpo di build_rdx_artifacts(), tutte le costanti e le funzioni di business_pose_scoring.py, né il contenuto completo di business_fernand_oroscopo.py e i relativi asset. Non è quindi autorizzato dedurre o scrivere una patch definitiva basata solo sugli estratti.
+Prima dell'intervento:
+- recuperare le tre sorgenti integrali e tutti gli asset originali delle 12 pose;
+- verificare i tre SHA-256 sopra riportati;
+- controllare l'intero flusso PDF e i punti di paginazione;
+- verificare il contratto dei 24 segnali e la ponderazione 0,96^n;
+- preparare backup, patch circoscritta, test unitari e test PDF di 17 pagine;
+- verificare che le 15 pagine originali siano invariate e che le due pagine nuove non abbiano sovrapposizioni o contenuti tagliati.
+Nessun deploy Render, avvio di bot/webhook o modifica del collegamento Telegram–Render.
+
+STATO AUDIT: PUNTI DI INNESTO IDENTIFICATI A LIVELLO ARCHITETTURALE. INTEGRAZIONE CODICE NON ESEGUITA. CODICE DEFINITIVO BLOCCATO FINO ALL'ISPEZIONE DELLE SORGENTI COMPLETE E ALLA VERIFICA DI CONFORMITÀ CON I PUNTI 9-10.
