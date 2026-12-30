@@ -127,3 +127,14 @@ Usare esclusivamente le 12 pose originali di Fernan Dalio già presenti nel prog
 Questa specifica fissa i requisiti e i criteri di BUSINESS. Non certifica che la ponderazione sia già implementata nel codice, né che le due pagine siano già state integrate nel generatore PDF. Il lavoro locale deve essere eseguito sui sorgenti effettivi, con backup, SHA-256, compilazione/test e PDF di prova verificato.
 
 **Divieto di regressione:** non avviare renderer/video, bot, webhook, deploy o autodeploy come parte di questa attività.
+
+## 9. Impaginazione dinamica e collaudo /cerca
+
+Il numero complessivo di pagine del PDF BUSINESS non è fisso. Le 15 pagine tecniche originali devono restare inalterate; le sezioni FERNAN si aggiungono in coda e possono occupare una o più pagine ciascuna in funzione di testo, tabelle, immagini e spazio residuo. Il layout deve usare flusso e interruzioni pagina controllate, mai coordinate fisse che possano tagliare contenuti.
+
+La prova conclusiva deve essere eseguita tramite `/cerca` su più simboli:
+- caso con configurazione tecnica sufficientemente supportata;
+- caso con evidenze conflittuali o insufficienti;
+- caso con contenuti narrativi lunghi che provochino paginazione aggiuntiva.
+
+Per ogni prova verificare numero pagine effettivo, apertura PDF, prime 15 pagine preservate, sezioni FERNAN complete, asset posa originale, leggibilità, coerenza ticker/timeframe e assenza di nuove acquisizioni RDX. Non dichiarare concluso il collaudo sulla sola base della compilazione dei moduli.
