@@ -70,6 +70,12 @@ DEFAULT_CORRELATION_GROUPS = {
     "resistenze": "livelli_prezzo",
 }
 
+_DEFAULT_GROUP_TOTALS: dict[str, float] = defaultdict(float)
+for _signal, _priority in DIRECTIONAL_PRIORITIES.items():
+    _group = DEFAULT_CORRELATION_GROUPS.get(_signal, _signal)
+    _DEFAULT_GROUP_TOTALS[_group] = max(_DEFAULT_GROUP_TOTALS[_group], _priority)
+DIRECTIONAL_EFFECTIVE_PRIORITY_TOTAL = sum(_DEFAULT_GROUP_TOTALS.values())
+
 SIGNAL_LABELS = {
     "ultima_quotazione": "Ultima quotazione",
     "variazione_recente": "Variazione recente",
@@ -255,7 +261,7 @@ def score_pose(evidence: Mapping[str, Any]) -> dict[str, Any]:
 
     available_directional = len(obs) - len(contextual_names)
     directional_coverage = (
-        min(1.0, dir_den / sum(DIRECTIONAL_PRIORITIES.values()))
+        min(1.0, dir_den / DIRECTIONAL_EFFECTIVE_PRIORITY_TOTAL)
         if dir_den else 0.0
     )
     contextual_coverage = len(contextual_names) / len(CONTEXTUAL_SIGNALS)
@@ -289,6 +295,7 @@ def score_pose(evidence: Mapping[str, Any]) -> dict[str, Any]:
         "available_directional_signals": available_directional,
         "available_contextual_signals": len(contextual_names),
         "directional_priority_total": DIRECTIONAL_PRIORITY_TOTAL,
+        "directional_effective_priority_total": DIRECTIONAL_EFFECTIVE_PRIORITY_TOTAL,
         "directional_groups": directional_details,
         "contextual_details": contextual_details,
         "temporal_decay": TEMPORAL_DECAY,
@@ -337,6 +344,7 @@ def validate() -> dict[str, Any]:
         "directional": len(DIRECTIONAL_PRIORITIES),
         "contextual": len(CONTEXTUAL_SIGNALS),
         "directional_priority_total": DIRECTIONAL_PRIORITY_TOTAL,
+        "directional_effective_priority_total": DIRECTIONAL_EFFECTIVE_PRIORITY_TOTAL,
         "temporal_decay": TEMPORAL_DECAY,
     }
 
