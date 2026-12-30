@@ -340,3 +340,37 @@ Prima dell'intervento:
 Nessun deploy Render, avvio di bot/webhook o modifica del collegamento Telegram–Render.
 
 STATO AUDIT: PUNTI DI INNESTO IDENTIFICATI A LIVELLO ARCHITETTURALE. INTEGRAZIONE CODICE NON ESEGUITA. CODICE DEFINITIVO BLOCCATO FINO ALL'ISPEZIONE DELLE SORGENTI COMPLETE E ALLA VERIFICA DI CONFORMITÀ CON I PUNTI 9-10.
+
+
+=================================================================
+AGGIORNAMENTO FERNAN — PAGINAZIONE DINAMICA E COLLAUDO /CERCA
+=================================================================
+
+I moduli BUSINESS devono procedere a cascata:
+1. business_pose_scoring.py valuta le 24 evidenze tecniche già prodotte da RDX.
+2. business_fernand_oroscopo.py gestisce le 12 configurazioni e l'associazione
+   inversa alle 12 pose originali.
+3. Il generatore PDF riceve il payload FERNAN e aggiunge le sezioni editoriali
+   in coda, senza alterare le pagine tecniche originali.
+
+Il PDF BUSINESS può avere un numero complessivo di pagine variabile.
+Le 15 pagine tecniche originali restano intatte; le sezioni supplementari
+possono proseguire su ulteriori pagine in base alla quantità di testo,
+tabelle e immagini. Vietato tagliare contenuti o imporre un limite fisso
+di 17 pagine.
+
+Il collaudo conclusivo sarà eseguito con il comando Telegram /cerca su più
+titoli, includendo casi con configurazione determinabile, evidenze insufficienti
+o conflittuali e contenuti lunghi. Verificare PDF completo, paginazione,
+integrità delle pagine originali, posa originale corretta e assenza di
+regressioni. Nessun deploy Render senza autorizzazione esplicita.
+
+Vincolo scoring: applicare il decadimento temporale 0,96^n sulle barre M15
+chiuse; non introdurre percentuali o pesi direzionali non approvati. Tenere
+separati punteggio direzionale e contesto. I segnali assenti non sono voti
+negativi e nessun punteggio equivale a probabilità.
+
+Stato: moduli scoring e oroscopo aggiunti su branch BUSINESS; integrazione
+nel generatore PDF e test end-to-end /cerca ancora da eseguire sui sorgenti
+Termux effettivi e sugli asset originali.
+=================================================================
