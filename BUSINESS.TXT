@@ -131,4 +131,38 @@ Queste sono richieste progettuali da discutere e implementare dopo l'ispezione d
 - Portare modifiche su BUSINESS solo dopo aver identificato la sorgente corretta, verificato differenze e test, e aver concordato l'intervento.
 - Nessun commit di codice, rilascio o deploy non autorizzato.
 
+
+8. MODIFICA LOGHI PDF M15 — APPLICATA IN TERMUX IL 30 DICEMBRE 2026
+
+Perimetro: esclusivamente il progetto locale SIMULAZIONARIO_M15_COLLAUDO e il generatore PDF rdx_strategy_pro.py. Nessuna modifica al codice applicativo del branch BUSINESS, a Discovery, agli scanner, a Telegram o a Render.
+
+File Termux modificato: rdx_strategy_pro.py
+Backup: BACKUP_LOGHI_M15_20261230T011935/rdx_strategy_pro.py
+
+Asset verificati:
+- assets/SIMULAZIONARIO_LOGO_COMPLETO.png — 1024 x 1024, RGBA.
+- assets/SIMULAZIONARIO_LOGO_SMART.png — 1024 x 1024, RGBA.
+
+Modifiche applicate:
+- Copertina: riquadro di disegno del logo completo portato da 642 x 170 punti a 794 x 240 punti, centrato e spostato verso l'alto; preserveAspectRatio=True mantiene le proporzioni.
+- Pagine successive: inserimento del logo SMART nella funzione page_header, in alto a destra, con riquadro massimo 78 x 24 punti e allineamento del bordo superiore e destro al foglio. La funzione è usata anche per le pagine narrative di continuazione.
+
+Precisazione dimensionale:
+Entrambi i PNG sono quadrati. Con preserveAspectRatio=True, il logo di copertina viene effettivamente disegnato in un'area quadrata di 240 x 240 punti all'interno del riquadro 794 x 240; la dimensione effettiva precedente era 170 x 170 punti. L'ingrandimento effettivo è quindi circa 1,412 volte, non 2 volte. Il logo SMART viene disegnato a 24 x 24 punti, perché il limite minore del riquadro è 24 punti.
+
+Verifiche effettivamente eseguite:
+- PATCH_LOGHI_APPLICATA
+- PY_COMPILE_OK
+- SHA-256 sorgente dopo modifica: 2ffb57e6017c4cc5e5525356c78b15cb80eae12c58a28a67c8731094e29be4f9
+- SHA-256 esportazione Download identico: 2ffb57e6017c4cc5e5525356c78b15cb80eae12c58a28a67c8731094e29be4f9
+
+Esportazione: ~/storage/shared/Download/rdx_strategy_pro_M15_loghi.py
+
+Stato e limiti:
+- Modifica sorgente applicata e compilazione superata.
+- PDF NON rigenerato; resa visiva e assenza di sovrapposizioni non ancora collaudate su un PDF aggiornato.
+- Nessun bot o webhook avviato.
+- Nessuna modifica al codice nel branch BUSINESS: questa sezione documenta esclusivamente l'attività locale Termux.
+- Prima di dichiarare conclusa la parte grafica, rigenerare un PDF di prova isolato e controllare copertina, pagine grafiche e pagine narrative/continuazione. Non alterare altri layout durante tale verifica.
+
 FINE REGISTRO
