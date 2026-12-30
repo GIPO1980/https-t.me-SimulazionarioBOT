@@ -208,3 +208,76 @@ Le 12 configurazioni zodiacali restano quelle approvate nel modulo BUSINESS. Map
 PDF: conservare le 15 pagine originali e aggiungere in coda due pagine indipendenti (introduzione con 12 configurazioni; pagina conclusiva con posa, classificazione e motivazione tecnica). L'output deve essere una prova separata di 17 pagine, verificata prima di qualsiasi sostituzione. «In attesa» non significa automaticamente Acquario. Se la classificazione non è sostenuta dalle evidenze, dichiarare segno non determinabile.
 
 STATO: criteri fissati nella documentazione del branch BUSINESS. L'integrazione nel codice locale e la rigenerazione/verifica del PDF restano attività operative da eseguire e collaudare in Termux. Nessun renderer/video, bot, webhook o deploy deve essere avviato da questo aggiornamento.
+
+10. SPECIFICA VINCOLANTE DI CLASSIFICAZIONE E ASSEGNAZIONE FERNAN DALIO
+Data: 30 dicembre 2026
+Riferimento integrativo: docs/BUSINESS_24_SEGNALI_OROSCOPO_FERNAN.md
+
+10.1 PRINCIPIO
+La classificazione deriva dall'interpretazione congiunta dei 24 segnali del punto 9, non da ricerca testuale, singolo indicatore o somma indiscriminata di voti. Si usano barre M15 chiuse e il decadimento temporale 0,96^n. Ogni evidenza è etichettata CONFERMATA, IN FORMAZIONE/IN ATTESA, NEUTRA o INVALIDATA. Prezzo e struttura recente hanno priorità; momentum qualifica la spinta; volumi, OBV e VWAP qualificano la partecipazione ma non votano da soli la direzione; ATR descrive volatilità, non direzione. Segnali correlati non sono prove indipendenti e non si contano più volte.
+
+10.2 TABELLA UFFICIALE CLASSIFICAZIONE → CONFIGURAZIONE → POSA
+Formula fissa: NUMERO POSA = 13 - NUMERO CONFIGURAZIONE.
+
+1 — ARIETE — ROTTURA RIALZISTA CONFERMATA — POSA 12.
+Richiede superamento rialzista di resistenza/area di rottura e chiusura M15 oltre il livello, con struttura del prezzo coerente. Volumi e momentum possono rafforzare, non sostituire la chiusura. Un passaggio solo intrabar resta in attesa.
+
+2 — TORO — ROTTURA RIBASSISTA CONFERMATA — POSA 11.
+Richiede perdita di supporto/area di rottura e chiusura M15 sotto il livello, con struttura del prezzo coerente. Volumi e momentum possono rafforzare, non sostituire la chiusura. Un passaggio solo intrabar resta in attesa.
+
+3 — GEMELLI — RITRACCIAMENTO RIALZISTA — POSA 10.
+Richiede struttura primaria rialzista ancora valida, correzione verso area tecnica (EMA/supporto/trend line) senza invalidazione e una reazione rialzista osservabile. Senza reazione, indicare ritracciamento in formazione/in attesa.
+
+4 — CANCRO — RITRACCIAMENTO RIBASSISTA — POSA 9.
+Richiede struttura primaria ribassista ancora valida, rimbalzo correttivo verso area tecnica (EMA/resistenza/trend line) senza invalidazione e una reazione ribassista osservabile. Senza reazione, indicare ritracciamento in formazione/in attesa.
+
+5 — LEONE — INVERSIONE RIALZISTA — POSA 8.
+Richiede perdita di efficacia della precedente struttura ribassista e passaggio coerente verso struttura rialzista: recupero di livelli, massimi/minimi migliorativi e conferme di momentum. Divergenza isolata o singolo rimbalzo non bastano.
+
+6 — VERGINE — INVERSIONE RIBASSISTA — POSA 7.
+Richiede perdita di efficacia della precedente struttura rialzista e passaggio coerente verso struttura ribassista: perdita di livelli, massimi/minimi peggiorativi e conferme di momentum. Divergenza isolata o singola candela negativa non bastano.
+
+7 — BILANCIA — ACCELERAZIONE DEL TREND — POSA 6.
+Richiede trend direzionale già riconoscibile che aumenta intensità/velocità, con prezzo, pendenza delle medie e momentum coerenti. I volumi possono confermare la partecipazione. Non basta una candela ampia isolata.
+
+8 — SCORPIONE — ESAURIMENTO DEL TREND — POSA 5.
+Richiede trend precedente maturo/esteso con perdita di spinta, divergenze, deterioramento del momentum o incapacità di proseguire. Esaurimento significa indebolimento, non inversione automatica: senza struttura contraria non assegnare Leone/Vergine.
+
+9 — SAGITTARIO — COMPRESSIONE IN PREPARAZIONE DI UNA ROTTURA — POSA 4.
+Richiede contrazione dell'ampiezza/volatilità e delimitazione del prezzo in intervallo o figura riconoscibile; ATR e ampiezza delle barre documentano la compressione. La rottura non deve essere già descritta come confermata e la direzione resta aperta.
+
+10 — CAPRICORNO — FALSA ROTTURA — POSA 3.
+Richiede superamento di un livello seguito da rientro/chiusura nuovamente all'interno e mancata tenuta. Distinguere il rientro confermato dalla sola escursione intrabar. Specificare se falsa rottura rialzista o ribassista.
+
+11 — ACQUARIO — CONSOLIDAMENTO LATERALE — POSA 2.
+Richiede oscillazione in intervallo laterale riconoscibile, limiti relativamente stabili e assenza di direzione dominante confermata; medie appiattite e momentum non direzionale possono corroborare. La sola assenza di segnali o lo stato «in attesa» NON autorizzano Acquario.
+
+12 — PESCI — DIVERGENZA PREZZO-INDICATORI — POSA 1.
+Richiede divergenza identificabile tra prezzo e indicatore pertinente (RSI, MACD o OBV), con estremi confrontabili e riferimenti temporali espliciti. La divergenza segnala possibile perdita di coerenza, non un'inversione già confermata.
+
+10.3 PROCEDURA DI ASSEGNAZIONE
+1. Validare dati e barre M15 chiuse.
+2. Ricostruire trend, massimi/minimi, livelli, gap e contesto recente.
+3. Valutare tutti i 24 segnali con decadimento 0,96^n e stato confermato/in attesa/neutrale/invalidato.
+4. Raggruppare le evidenze correlate per non duplicarle; considerare prezzo/struttura, trend, momentum, partecipazione/volumi, livelli e volatilità.
+5. Confrontare il quadro con le 12 definizioni della sezione 10.2.
+6. Assegnare una sola configurazione prevalente solo se le evidenze specifiche sono presenti e non contraddette da evidenze più recenti e solide.
+7. Se più configurazioni restano plausibili, oppure i dati sono insufficienti/conflittuali, registrare CLASSIFICAZIONE NON DETERMINABILE. Non scegliere un segno per riempire la pagina.
+8. Se il pattern è riconoscibile ma non confermato, indicare CONFIGURAZIONE IN FORMAZIONE/IN ATTESA, senza trasformarla in confermata.
+9. Conservare motivazione, segnali determinanti, intervalli temporali, livelli/prezzi rilevanti e principali elementi contrari.
+
+10.4 ASSEGNAZIONE DELLA POSA E PAGINA PDF
+Dopo aver determinato la configurazione n, selezionare esclusivamente la posa originale 13-n. Non usare FERNAN_MASTER come sostituto della posa prevista e non creare pose nuove. La pagina finale riporta segno, configurazione, stato, posa e motivazione tecnica comprensibile. La battuta di Fernan deve essere coerente con la classificazione; se non determinabile, usare battuta neutra che non suggerisca una direzione di mercato.
+
+10.5 DIVIETI E NON-ASSEGNAZIONE
+- «In attesa» non equivale ad Acquario.
+- Breakout non confermato non equivale ad Ariete/Toro.
+- Esaurimento non equivale automaticamente a inversione.
+- Divergenza non equivale automaticamente a inversione.
+- Compressione non anticipa la direzione della rottura.
+- Volumi e ATR non assegnano da soli il verso.
+- Singola candela o singolo indicatore non bastano per una classificazione strutturale.
+- Se il conflitto resta irrisolto, non assegnare il segno.
+- Non introdurre punteggi, soglie percentuali o gerarchie numeriche arbitrarie non definite.
+
+STATO: classificazione e mapping segno/configurazione/posa fissati come specifica documentale nel branch BUSINESS. Non certifica ancora l'implementazione nel modulo locale né la resa PDF: servono test e verifica visiva separati.
