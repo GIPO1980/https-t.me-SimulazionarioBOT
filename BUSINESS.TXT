@@ -166,3 +166,45 @@ Stato e limiti:
 - Prima di dichiarare conclusa la parte grafica, rigenerare un PDF di prova isolato e controllare copertina, pagine grafiche e pagine narrative/continuazione. Non alterare altri layout durante tale verifica.
 
 FINE REGISTRO
+
+
+9. CRITERI CANONICI BUSINESS — 24 SEGNALI E OROSCOPO FERNAN DALIO
+Data di fissaggio: 30 dicembre 2026.
+Specifica completa: docs/BUSINESS_24_SEGNALI_OROSCOPO_FERNAN.md
+Commit della specifica: 16ad178ec8ec0012360a8d1a3f3409b8d6fbdef8
+
+Elenco canonico dei 24 segnali:
+1. Ultima quotazione
+2. Variazione recente
+3. Massimi recenti
+4. Minimi recenti
+5. EMA 3/7
+6. EMA 20
+7. EMA 50
+8. EMA 200
+9. Distanza prezzo-EMA
+10. Pendenza EMA
+11. MACD
+12. Istogramma MACD
+13. RSI
+14. Divergenza RSI
+15. Volume recente
+16. Volume relativo
+17. OBV
+18. VWAP
+19. Supporti
+20. Resistenze
+21. Trend line
+22. Gap
+23. Opening Range
+24. ATR e volatilità
+
+Ponderazione temporale approvata: peso(n) = 0,96^n, con n pari agli intervalli M15 chiusi trascorsi. La candela M15 chiusa più recente ha peso 100%; una candela precedente 96%; due precedenti 92,16%; cinque 81,54%; dieci 66,48%; venti 44,21%.
+
+Regole: priorità alle evidenze recenti; volumi come conferma e non voto direzionale autonomo; evitare doppio conteggio di segnali correlati; distinguere confermato/in attesa/neutrale/invalidato; distinguere contatto intrabar da chiusura M15; ATR misura volatilità e non direzione; nessuna soglia o peso direzionale arbitrario aggiunto senza approvazione; se le evidenze sono insufficienti o conflittuali non forzare un segno.
+
+Le 12 configurazioni zodiacali restano quelle approvate nel modulo BUSINESS. Mapping pose originale: numero_posa = 13 - numero_configurazione. Usare le pose originali, non un fallback generico.
+
+PDF: conservare le 15 pagine originali e aggiungere in coda due pagine indipendenti (introduzione con 12 configurazioni; pagina conclusiva con posa, classificazione e motivazione tecnica). L'output deve essere una prova separata di 17 pagine, verificata prima di qualsiasi sostituzione. «In attesa» non significa automaticamente Acquario. Se la classificazione non è sostenuta dalle evidenze, dichiarare segno non determinabile.
+
+STATO: criteri fissati nella documentazione del branch BUSINESS. L'integrazione nel codice locale e la rigenerazione/verifica del PDF restano attività operative da eseguire e collaudare in Termux. Nessun renderer/video, bot, webhook o deploy deve essere avviato da questo aggiornamento.
